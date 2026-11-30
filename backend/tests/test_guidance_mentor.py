@@ -104,6 +104,66 @@ def test_career_dataset_is_valid():
     assert doc["count"] >= 100
 
 
+PROFILE = {"stage": "after_12th", "stream": "arts", "interests": ["A"], "strengths": ["design"], "career_goal": "graphic designer"}
+
+
+def test_explain_without_ai_uses_a_grounded_template(client):
+    b = client.post("/api/guidance/explain", json=PROFILE).json()
+    assert b["llm_used"] is False and b["lang"] == "en"
+    assert "Graphic Designer" in b["explanation"]
+    hi = client.post("/api/guidance/explain", json={**PROFILE, "lang": "hi"}).json()
+    assert hi["lang"] == "hi" and "Graphic Designer" in hi["explanation"] and "आपके लिए" in hi["explanation"]
+
+
+def test_explain_with_ai_gets_the_real_scores(client, monkeypatch):
+    from backend.app.services import llm_service as mod
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaFAKE")
+    seen = {}
+
+    def fake(self, messages, system="", json_mode=False, temperature=0.4):
+        seen["prompt"] = messages[0].content
+        return "You love design, so Graphic Designer fits you best."
+
+    monkeypatch.setattr(mod.LLMService, "chat", fake)
+    b = client.post("/api/guidance/explain", json={**PROFILE, "lang": "hi"}).json()
+    assert b["llm_used"] is True and "Graphic Designer" in b["explanation"]
+    assert "Graphic Designer: match" in seen["prompt"] and "Hindi" in seen["prompt"]
+
+
+def test_explain_rejects_unknown_language(client):
+    assert client.post("/api/guidance/explain", json={**PROFILE, "lang": "fr"}).status_code == 422
+
+
+def test_recommend_still_accepts_old_payload_and_keeps_old_fields(client):
+    b = client.post("/api/guidance/recommend", json=PROFILE).json()
+    c = b["top_careers"][0]
+    assert {"title", "soc", "riasec_code", "match", "skills", "hot_technologies"} <= c.keys()  # fields older frontends read
+    assert {"why_parts", "route", "salary"} <= c.keys()
+
+
+def test_mentor_language(client, monkeypatch):
+    from backend.app.services import llm_service as mod
+    monkeypatch.setenv("GROQ_API_KEY", "test-key")
+    seen = {}
+
+    def fake(self, messages, system="", json_mode=False, temperature=0.4):
+        seen["system"] = system
+        return "ठीक है"
+
+    monkeypatch.setattr(mod.LLMService, "chat", fake)
+    client.post("/api/mentor/chat", json={"message": "DSE?", "lang": "hi"})
+    assert "Hindi" in seen["system"]
+    client.post("/api/mentor/chat", json={"message": "DSE?"})  # no lang: English, as before
+    assert "simple English" in seen["system"]
+    assert client.get("/api/mentor/prompts", params={"stage": "after_10th", "lang": "hi"}).json()["prompts"][0].startswith("डिप्लोमा")
+    assert client.get("/api/mentor/prompts", params={"stage": "after_10th"}).json()["prompts"][0].startswith("Compare")
+
+
+def test_mentor_offline_reply_in_hindi(client):
+    b = client.post("/api/mentor/chat", json={"message": "What is DSE?", "node_id": "ad_dse", "lang": "hi"}).json()
+    assert b["llm_used"] is False and "ऑफ़लाइन" in b["reply"]
+
+
 def test_skill_names_are_formatted():
     from backend.app.services.guidance_service import _pretty
     assert _pretty("rest api") == "REST API"

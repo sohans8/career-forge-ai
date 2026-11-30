@@ -411,6 +411,9 @@ class GuidanceService:
                 "id": c["id"], "title": c["title"], "soc": c.get("soc") or c["id"], "riasec_code": c["code"],
                 "domain": c["domain"], "match": round(s * 100), "is_goal": g >= 1.0,
                 "why": self._why(c, letters, strengths, g, stream_key),
+                "why_parts": {"interests": [l for l in letters if l in c["top2"]],
+                              "strengths": [x for x in strengths if x in c["strengths"]],
+                              "goal": g >= 0.7, "stream": stream_key},
                 "route": c["route"], "salary": c["salary"], "skills": c["skills"][:5],
                 "hot_technologies": c["hot_technologies"],
             } for s, c, g in top],
@@ -418,6 +421,62 @@ class GuidanceService:
             "next_actions": [a for a in actions if a],
             "suggested_resume_role": role,
         }
+
+
+    # ------------------------------------------------------------ explanation
+    def explain(self, rec: dict, lang: str = "en") -> dict:
+        """A short, personal explanation of the dashboard. Grounded in the computed scores; never invents data."""
+        from backend.app.services.llm_service import LLMError, Message, llm_service
+
+        careers = rec["top_careers"]
+        if not careers:
+            return {"explanation": "", "llm_used": False, "provider": None, "lang": lang}
+        fallback = self._explain_template(rec, lang)
+        if not llm_service.available:
+            return {"explanation": fallback, "llm_used": False, "provider": None, "lang": lang}
+        p = rec["profile"]
+        facts = "\n".join(f"- {c['title']}: match {c['match']}%{' (the student named this as their goal)' if c['is_goal'] else ''}; "
+                          f"{c['why']} Route: {c['route']}. Typical pay: {c['salary']}." for c in careers)
+        steps = ", ".join(x["title"] for x in rec["recommended_roadmap"]["paths"])
+        language = ("simple Hindi in Devanagari script; keep career titles, exam and course names in English"
+                    if lang == "hi" else "simple English")
+        prompt = (
+            f"Student: {p.get('name') or 'the student'}. Stage: {p['stage']}. Stream: {STREAM_LABELS.get(p['stream'] or '', p['stream'])}. "
+            f"Interests: {', '.join(INTEREST_LABELS[l] for l in p['interests']) or 'not given'}. "
+            f"Strengths: {', '.join(STRENGTH_LABELS[s] for s in p['strengths']) or 'not given'}. Goal: {p['career_goal'] or 'not given'}.\n"
+            f"Matched careers (from our scoring engine):\n{facts}\nSuggested next steps on the roadmap: {steps}.\n\n"
+            "Write 4 to 6 short sentences, speaking directly to the student, that explain why the top careers suit them "
+            "and how the top two differ. Use only the facts above. Do not invent exams, dates, salaries or colleges. "
+            f"No headings, no lists. Write in {language}."
+        )
+        try:
+            text = llm_service.chat([Message("user", prompt)], system="You are a careful, encouraging Indian career counsellor.",
+                                    temperature=0.3).strip()
+            return {"explanation": text or fallback, "llm_used": bool(text), "provider": llm_service.used_provider, "lang": lang}
+        except LLMError:
+            return {"explanation": fallback, "llm_used": False, "provider": None, "lang": lang}
+
+    @staticmethod
+    def _explain_template(rec: dict, lang: str) -> str:
+        careers, p = rec["top_careers"], rec["profile"]
+        first = careers[0]
+        second = careers[1] if len(careers) > 1 else None
+        interests = [INTEREST_LABELS[l] for l in p["interests"]]
+        if lang == "hi":
+            hi_interest = {"Hands-on": "हाथ से काम", "Investigative": "खोज और विश्लेषण", "Creative": "रचनात्मक काम",
+                           "Social": "लोगों की मदद", "Enterprising": "नेतृत्व और व्यापार", "Organised": "व्यवस्थित काम"}
+            liked = ", ".join(hi_interest.get(i, i) for i in interests) or "आपकी रुचियों"
+            text = (f"आपकी रुचि ({liked}) और आपकी ताकतों के आधार पर {first['title']} आपके लिए सबसे अच्छा मेल है "
+                    f"({first['match']}%)। इसका रास्ता: {first['route']}।")
+            if second:
+                text += f" दूसरा अच्छा विकल्प {second['title']} ({second['match']}%) है।"
+            return text + " दोनों की तुलना करें और AI Mentor से अपने सवाल पूछें।"
+        liked = " and ".join(interests) or "your interests"
+        text = (f"Based on your {liked} interests and your strengths, {first['title']} is your strongest match "
+                f"({first['match']}%). The usual route is: {first['route'].rstrip('.')}.")
+        if second:
+            text += f" {second['title']} ({second['match']}%) is a close alternative worth comparing."
+        return text + " Use Compare to see them side by side, and ask the AI Mentor anything you are unsure about."
 
 
 guidance_service = GuidanceService()

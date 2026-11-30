@@ -15,6 +15,7 @@ import OnboardingWizard from './components/OnboardingWizard';
 import MentorWidget from './components/MentorWidget';
 import { useProfile } from './context/ProfileContext';
 import { getRecommendations } from './services/api';
+import { LanguageToggle, useLang } from './i18n/LanguageContext';
 
 // ─── Floating orb background ─────────────────────────────────────────────────
 function OrbBg() {
@@ -29,22 +30,25 @@ function OrbBg() {
 
 // ─── Landing / Name Entry Screen ─────────────────────────────────────────────
 function LandingScreen({ inputName, setInputName, onSubmit }) {
+  const { t } = useLang();
   return (
     <div className="min-h-screen relative flex items-center justify-center p-4" style={{background: 'linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)'}}>
       <OrbBg />
 
+      <div className="absolute top-4 right-4 z-20"><LanguageToggle dark /></div>
+
       {/* Floating badges */}
       <div className="absolute top-12 left-8 hidden lg:flex items-center gap-2 glass rounded-2xl px-4 py-2.5 animate-float" style={{animationDelay:'0s'}}>
         <Zap className="w-4 h-4 text-amber-400" />
-        <span className="text-xs font-semibold text-white/80">AI-Powered</span>
+        <span className="text-xs font-semibold text-white/80">{t('badge.ai')}</span>
       </div>
       <div className="absolute top-24 right-12 hidden lg:flex items-center gap-2 glass rounded-2xl px-4 py-2.5 animate-float" style={{animationDelay:'1s'}}>
         <Star className="w-4 h-4 text-pink-400" />
-        <span className="text-xs font-semibold text-white/80">12 Stream Options</span>
+        <span className="text-xs font-semibold text-white/80">{t('badge.streams')}</span>
       </div>
       <div className="absolute bottom-20 left-16 hidden lg:flex items-center gap-2 glass rounded-2xl px-4 py-2.5 animate-float" style={{animationDelay:'2s'}}>
         <Brain className="w-4 h-4 text-cyan-400" />
-        <span className="text-xs font-semibold text-white/80">200+ Careers</span>
+        <span className="text-xs font-semibold text-white/80">{t('badge.careers')}</span>
       </div>
 
       {/* Main card */}
@@ -65,16 +69,16 @@ function LandingScreen({ inputName, setInputName, onSubmit }) {
           {/* Subtitle */}
           <div className="text-center mb-8">
             <p className="text-sm font-medium text-indigo-300">
-              Your AI career platform: after 10th, 12th &amp; Diploma
+              {t('landing.subtitle')}
             </p>
           </div>
 
           {/* Stats row */}
           <div className="grid grid-cols-3 gap-3 mb-8">
             {[
-              { val: '12', label: 'Streams' },
-              { val: '200+', label: 'Careers' },
-              { val: 'AI', label: 'Engine' },
+              { val: '12', label: t('landing.streams') },
+              { val: '100+', label: t('landing.careers') },
+              { val: 'AI', label: t('landing.engine') },
             ].map((s) => (
               <div key={s.label} className="glass rounded-2xl p-3 text-center">
                 <div className="text-lg font-black text-white">{s.val}</div>
@@ -87,13 +91,13 @@ function LandingScreen({ inputName, setInputName, onSubmit }) {
           <form onSubmit={onSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-bold text-indigo-200 mb-2 uppercase tracking-wider">
-                Your Name
+                {t('landing.name')}
               </label>
               <input
                 type="text"
                 value={inputName}
                 onChange={(e) => setInputName(e.target.value)}
-                placeholder="Enter your full name..."
+                placeholder={t('landing.placeholder')}
                 required
                 autoFocus
                 className="w-full px-4 py-4 rounded-2xl bg-white/8 border border-white/15 text-white placeholder-white/30 font-medium text-sm focus:outline-none focus:border-indigo-400 focus:bg-white/12 transition-all"
@@ -106,14 +110,14 @@ function LandingScreen({ inputName, setInputName, onSubmit }) {
               className="w-full py-4 rounded-2xl font-bold text-sm text-white flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 active:scale-95"
               style={{background: 'linear-gradient(135deg, #f97316, #ef4444)', boxShadow: '0 8px 24px rgba(249,115,22,0.4)'}}
             >
-              <span>Get Started</span>
+              <span>{t('landing.start')}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
 
           {/* Footer note */}
           <p className="text-center text-xs text-white/30 mt-5 font-medium">
-            Hybrid AI + Domain Rule Engine • Free • No account needed
+            {t('landing.note')}
           </p>
         </div>
       </div>
