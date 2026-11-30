@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Bot, FileText, Map, Sparkles } from 'lucide-react';
 import { ScoreGauge } from './ResumePage';
 import { STAGE_LABELS, useProfile } from '../context/ProfileContext';
@@ -22,14 +22,18 @@ export default function StudentDashboard({ go, openWizard }) {
   const { setWidgetOpen } = useMentor();
   const [retrying, setRetrying] = useState(false);
 
-  // Retry recommendations if the profile was saved while the server was unreachable.
+  // Fetch recommendations if the profile was saved while the server was unreachable, or if the
+  // saved ones come from an older version (no route / why fields).
+  const outdated = guidance?.top_careers?.length > 0 && guidance.top_careers[0].route === undefined;
+  const refreshed = useRef(false);
   useEffect(() => {
-    if (profile && !guidance && !retrying) {
+    if (profile && (!guidance || (outdated && !refreshed.current)) && !retrying) {
+      refreshed.current = true;
       setRetrying(true);
       getGuidance({ ...profile, name }).then((g) => patch({ guidance: g })).catch(() => {}).finally(() => setRetrying(false));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profile, guidance]);
+  }, [profile, guidance, outdated]);
 
   if (!profile) {
     return (
@@ -90,15 +94,27 @@ export default function StudentDashboard({ go, openWizard }) {
       {g && (
         <div className="grid lg:grid-cols-2 gap-4">
           <Card title="Top matching careers" icon={Sparkles}>
-            <ul className="space-y-2.5">
-              {g.top_careers.slice(0, 5).map((c) => (
-                <li key={c.soc}>
-                  <div className="flex justify-between text-sm font-bold text-slate-800"><span>{c.title}</span><span className="text-indigo-600">{c.match}%</span></div>
-                  <div className="h-1.5 rounded-full bg-slate-100 mt-1"><div className="h-1.5 rounded-full bg-indigo-500" style={{ width: `${c.match}%` }} /></div>
+            <ul className="space-y-3">
+              {g.top_careers.map((c) => (
+                <li key={c.id || c.soc} className="p-3 rounded-2xl border border-slate-100 bg-slate-50/60">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-slate-800 leading-snug">
+                        {c.title}
+                        {c.is_goal && <span className="ml-2 align-middle px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-black uppercase tracking-wide">Your goal</span>}
+                      </p>
+                      {c.domain && <p className="text-[11px] font-semibold text-indigo-500 uppercase tracking-wide mt-0.5">{c.domain}</p>}
+                    </div>
+                    <span className="text-sm font-black text-indigo-600 shrink-0">{c.match}%</span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-slate-200/70 mt-2"><div className="h-1.5 rounded-full bg-indigo-500" style={{ width: `${c.match}%` }} /></div>
+                  {c.why && <p className="text-xs text-slate-600 mt-2">{c.why}</p>}
+                  {c.route && <p className="text-xs text-slate-500 mt-1"><span className="font-bold text-slate-600">Route: </span>{c.route}</p>}
+                  {c.salary && <p className="text-xs text-slate-500 mt-0.5"><span className="font-bold text-slate-600">Typical pay: </span>{c.salary}</p>}
                 </li>
               ))}
             </ul>
-            <p className="text-[11px] text-slate-400 mt-3">Matched using RIASEC interest codes from O*NET.</p>
+            <p className="text-[11px] text-slate-400 mt-3">Matched on your interests, strengths, goal and stream. Routes and pay are indicative; check official portals.</p>
           </Card>
           <div className="space-y-4">
             <Card title="Skills to build" icon={Sparkles}>

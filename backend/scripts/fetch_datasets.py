@@ -219,7 +219,20 @@ SEED_ROLES: dict[str, tuple[list[str], list[str]]] = {
                              ["sap", "financial modelling", "auditing", "budgeting", "power bi"]),
     "Diploma Engineer (Fresher)": (["technical drawing", "workshop practice", "safety", "ms office", "communication"],
                                    ["autocad", "basic programming", "teamwork", "project work", "internship"]),
+    "Graphic / UI Designer": (["adobe photoshop", "adobe illustrator", "figma", "typography", "color theory", "portfolio", "ui design"],
+                              ["ux research", "wireframing", "canva", "branding", "motion graphics", "prototyping"]),
+    "Content Writer / Journalist": (["writing", "editing", "research", "seo", "storytelling", "proofreading"],
+                                    ["wordpress", "social media", "copywriting", "interviewing", "fact-checking", "google docs"]),
+    "Digital Marketing": (["seo", "google analytics", "social media marketing", "content marketing", "google ads", "email marketing"],
+                          ["canva", "copywriting", "meta ads", "excel", "market research", "wordpress"]),
+    "Teacher / Trainer": (["lesson planning", "classroom management", "communication", "subject knowledge", "assessment"],
+                          ["ms office", "online teaching", "curriculum design", "mentoring", "presentation"]),
+    "Healthcare / Nursing": (["patient care", "first aid", "medical terminology", "vital signs", "infection control", "communication"],
+                             ["electronic medical records", "pharmacology", "cpr", "teamwork", "hospital procedures"]),
+    "Legal Associate": (["legal research", "drafting", "contract law", "case analysis", "communication", "ms word"],
+                        ["litigation", "compliance", "negotiation", "manupatra", "scc online", "corporate law"]),
 }
+ROLE_NAME_FIXES = {"Hr": "HR", "It": "IT"}
 
 
 def build_job_skills(force: bool) -> None:
@@ -255,6 +268,7 @@ def build_job_skills(force: bool) -> None:
     if df is not None and {"category", "job_skill_set"} <= set(df.columns):
         for cat, grp in df.groupby("category"):
             role = str(cat).replace("-", " ").title()
+            role = ROLE_NAME_FIXES.get(role, role)
             counts: Counter = Counter()
             for raw in grp["job_skill_set"].dropna():
                 try:
