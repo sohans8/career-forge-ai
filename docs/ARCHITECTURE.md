@@ -39,23 +39,24 @@ Live: frontend https://career-forge-ai-yprq.netlify.app/ (mirror: https://sohans
 
 ## Data layer
 
-The platform uses five datasets. `backend/scripts/fetch_datasets.py` builds each one, trying local raw source files first, then a remote source, then a built-in seed. The app therefore starts even on a fresh clone with no network. The raw sources (O*NET CSVs, AICTE dumps, job posts, AISHE files) are large and git-ignored. Only the compact derived files are committed.
+The platform uses five fetched datasets plus a curated career catalogue (`india_careers.json`, built by `seed_careers.py`). `backend/scripts/fetch_datasets.py` builds each one, trying local raw source files first, then a remote source, then a built-in seed. The app therefore starts even on a fresh clone with no network. The raw sources (O*NET CSVs, AICTE dumps, job posts, AISHE files) are large and git-ignored. Only the compact derived files are committed.
 
 | Dataset | Shape | Used by |
 |---|---|---|
 | `roadmaps_india.json` | `{schema_version, last_updated, stages, nodes[]}`. 37 nodes. Each node has `id`, `stage`, `kind`, `title`, `summary`, `duration`, `eligibility`, `entrance_exams`, `top_branches_or_roles`, `next_nodes`, `avg_salary_range`, `streams`, `college_type`, `branch_keywords`, `official_links`, `last_updated` | roadmap, guidance, mentor |
 | `aicte_colleges.json` | about 7,900 institutions: name, state, district, ownership, kinds (engineering 2,959, diploma 3,585, management 3,465), branches per kind, intake. No pharmacy entries, because PCI rather than AICTE approves pharmacy colleges | college |
-| `onet_skills.json` | 923 occupations with a 6-value RIASEC vector, top-3 code, top skills, hot technologies | guidance |
-| `job_skills_ats.csv` | `role, skill, weight, source` rows for 16 roles | resume |
+| `india_careers.json` | 107 curated Indian careers: eligible quiz streams, roadmap steps, entry route, typical pay, skills, strengths, goal keywords, resume role, level (degree / skill course) | guidance |
+| `onet_skills.json` | 923 occupations with a 6-value RIASEC vector, top-3 code, top skills, hot technologies; supplies the curated careers' interest profiles via their SOC code | guidance |
+| `job_skills_ats.csv` | `role, skill, weight, source` rows for 22 roles | resume |
 | `rag_policies/` | Markdown and PDF policy documents | rag |
 
-`backend/scripts/validate_data.py` checks the roadmap against `schemas/roadmaps.schema.json` plus integrity rules that a JSON schema cannot express (unique IDs, `next_nodes` pointing at existing nodes, one root per stage), and checks that the college, O*NET and job-skill files exist, are non-empty and have the expected fields or header. It exits with code 1 on any problem and runs in CI before and after every sync.
+`backend/scripts/validate_data.py` checks the roadmap against `schemas/roadmaps.schema.json` plus integrity rules that a JSON schema cannot express (unique IDs, `next_nodes` pointing at existing nodes, one root per stage), checks every curated career (known streams and strengths, existing roadmap steps, a real resume role), and checks that the college, O*NET and job-skill files exist, are non-empty and have the expected fields or header. It exits with code 1 on any problem and runs in CI before and after every sync.
 
 ## Services
 
 - **roadmap_service.** Loads the graph and returns `{root, nodes, edges, last_updated}` for a stage. Edges come from `next_nodes`. A target that belongs to another stage is returned with `external: true`, so the UI can draw it dashed and jump to that stage on click. The `stream` filter keeps the root and the nodes whose `streams` tags match the selected stream. Invalid stages raise `ValueError`, which the app returns as 400.
 - **college_service.** In-memory filtering over the compact AICTE list by state, kind, branch substring, district, ownership and name, with `limit` and `offset` paging.
-- **guidance_service.** Serves the onboarding quiz and turns answers into a dashboard: the top 6 O*NET careers by a weighted score (45% fit with the student's top three RIASEC letters, 20% overlap with chosen strengths, 20% career-goal keyword match in the title, 15% fit with the stream), the most common skill gaps across those careers, a mapped resume target role, and the first three roadmap steps for the stage and stream.
+- **guidance_service.** Serves the onboarding quiz and turns answers into a dashboard. It keeps only careers whose `streams` include the student's stream, scores them (50% RIASEC interest fit, 25% strengths overlap, 25% goal-keyword match; weights of empty inputs are spread over the others, with a floor so thin input cannot reach 100%), puts a named goal career first, drops weak matches, and allows at most 3 careers per field. Roadmap steps are chosen from the shown careers: each career backs the step that best fits the student's stream, and the goal career's own steps come first. The resume role comes from the goal text, then the diploma branch, then the top careers. Each career carries a `why` explanation, route and pay.
 - **rag_service.** Reads `.md`, `.txt` and `.pdf` files from `rag_policies/`, splits them into overlapping chunks and fits a scikit-learn TF-IDF index. The index is cached with joblib in `rag_index/` and rebuilt automatically when the file list, sizes or modification times change.
 - **llm_service.** One `chat` / `chat_json` interface over the Gemini API and the OpenAI-compatible APIs of Groq and OpenAI. `chat_json` asks for a JSON object and parses the reply defensively. `LLM_PROVIDER=auto` picks the first provider with a key. If a call fails, the next configured provider is tried. If a provider says the model is retired (404, or 400/403 mentioning the model), the service lists the provider's current models, picks a general chat model (for example the newest non-lite Gemini Flash), remembers it and retries once. `/api/status` reports the last error with keys removed. When no key is set, `available` is false and callers use their offline path.
 - **mentor_service.** Builds the prompt from the student profile, the selected roadmap node (if any), the last 8 turns of history and the top 4 RAG chunks, then calls the LLM. If the provider fails, it returns the offline answer with a note. Without an LLM it composes an answer from the node details and the retrieved chunks, says that it is in offline mode, and lists sources. The response is always `{reply, sources, llm_used, provider}`.
@@ -104,7 +105,7 @@ No change reaches `roadmaps_india.json` without a human approving it in a pull r
 
 ## Testing
 
-`python -m pytest backend/tests -q` runs 47 tests with FastAPI's `TestClient`. LLM calls are monkeypatched, so the tests need no network or keys. One test queries colleges for every roadmap node that has a `college_type`, the same way the drawer does, so a node pointing at an empty or wrong college category fails CI.
+`python -m pytest backend/tests -q` runs 54 tests with FastAPI's `TestClient`. LLM calls are monkeypatched, so the tests need no network or keys. One test queries colleges for every roadmap node that has a `college_type`, the same way the drawer does, so a node pointing at an empty or wrong college category fails CI.
 
 `.github/workflows/ci.yml` runs on every push and pull request. The backend job validates the datasets, runs the tests, starts uvicorn and calls `/api/v1/health`, `/api/roadmaps` and `/api/status`. The frontend job runs `npm ci` and `npm run build`. The same backend suite also runs inside the auto-sync workflow after each data refresh.
 

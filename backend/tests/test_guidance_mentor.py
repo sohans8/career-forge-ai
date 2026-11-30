@@ -21,11 +21,95 @@ def test_recommend_diploma_student(client):
         "strengths": ["programming", "problem_solving"], "career_goal": "full stack developer", "name": "Asha"})
     assert r.status_code == 200
     b = r.json()
-    assert len(b["top_careers"]) == 6
+    assert 3 <= len(b["top_careers"]) <= 6
+    first = b["top_careers"][0]
+    assert first["id"] == "web_developer" and first["is_goal"]  # the named goal comes first
+    assert first["route"] and first["salary"] and "matches your goal" in first["why"]
     assert b["suggested_resume_role"] == "Full Stack Developer"
-    assert b["recommended_roadmap"]["primary_node"]
+    assert b["recommended_roadmap"]["primary_node"] == "ad_dse"
     assert b["next_actions"]
-    assert b["top_careers"][0]["match"] >= b["top_careers"][-1]["match"]
+    rest = [c["match"] for c in b["top_careers"][1:]]
+    assert rest == sorted(rest, reverse=True)
+
+
+GENERIC_SKILLS = {"Reading Comprehension", "Active Listening", "Critical Thinking", "Monitoring", "Active Learning"}
+
+
+def _all_profiles():
+    from backend.app.services.guidance_service import QUIZ
+    for stage, streams in QUIZ["streams"].items():
+        for s in streams:
+            for i in QUIZ["interests"]:
+                yield stage, s["id"], [i["id"]]
+
+
+def test_every_stage_stream_interest_combination_is_consistent(client):
+    """Careers must be open to the stream, steps must exist in the stage, roles must be real."""
+    from backend.app.services.guidance_service import guidance_service
+    from backend.app.services.resume_service import skill_bank
+
+    careers = {c["id"]: c for c in guidance_service.careers()}
+    roles = set(skill_bank.roles())
+    for stage, stream, interests in _all_profiles():
+        b = client.post("/api/guidance/recommend", json={"stage": stage, "stream": stream, "interests": interests,
+                                                         "strengths": ["problem_solving"], "career_goal": ""}).json()
+        label = f"{stage}/{stream}/{interests}"
+        assert 3 <= len(b["top_careers"]) <= 6, label
+        for c in b["top_careers"]:
+            assert 0 <= c["match"] <= 100, label
+            assert guidance_service.eligible(careers[c["id"]], stream), f"{label}: {c['id']} not open to stream"
+        stage_ids = {n["id"] for n in client.get("/api/roadmaps", params={"stage": stage, "stream": stream}).json()["nodes"]}
+        path = b["recommended_roadmap"]["paths"]
+        assert path and path[0]["id"] in stage_ids, label
+        assert b["suggested_resume_role"] is None or b["suggested_resume_role"] in roles, label
+        assert not GENERIC_SKILLS & set(b["skill_gap_summary"]["skills_to_build"]), label
+
+
+def test_arts_after_12th_creative_suggests_design_paths(client):
+    b = client.post("/api/guidance/recommend", json={"stage": "after_12th", "stream": "arts", "interests": ["A"],
+                                                     "strengths": ["design"], "career_goal": ""}).json()
+    ids = [c["id"] for c in b["top_careers"]]
+    assert {"graphic_designer", "fashion_designer", "animator"} & set(ids[:3])
+    steps = [p["id"] for p in b["recommended_roadmap"]["paths"]]
+    assert steps[0] == "a12_design" and "a12_bcom" not in steps
+    assert b["suggested_resume_role"] == "Graphic / UI Designer"
+
+
+def test_goal_career_and_its_step_come_first(client):
+    b = client.post("/api/guidance/recommend", json={"stage": "after_12th", "stream": "commerce", "interests": ["C", "E"],
+                                                     "strengths": ["numbers"], "career_goal": "CA"}).json()
+    assert b["top_careers"][0]["id"] == "chartered_accountant"
+    assert b["recommended_roadmap"]["primary_node"] == "a12_ca"
+
+
+def test_careers_outside_the_stream_are_never_suggested(client):
+    b = client.post("/api/guidance/recommend", json={"stage": "after_12th", "stream": "commerce", "interests": ["I", "S"],
+                                                     "strengths": ["science"], "career_goal": "doctor"}).json()
+    assert "doctor" not in [c["id"] for c in b["top_careers"]]  # MBBS needs PCB
+
+
+def test_weak_matches_are_dropped():
+    from backend.app.services.guidance_service import guidance_service
+    r = guidance_service.recommend("after_diploma", "dip_elec", ["A"], ["creativity"], "", "")
+    assert all(c["match"] >= 25 for c in r["top_careers"])
+
+
+def test_career_dataset_is_valid():
+    import json
+    from backend.scripts.validate_data import DATA, validate_careers
+    nodes = {n["id"] for n in json.loads((DATA / "roadmaps_india.json").read_text(encoding="utf-8"))["nodes"]}
+    doc = json.loads((DATA / "india_careers.json").read_text(encoding="utf-8"))
+    from backend.app.services.resume_service import skill_bank
+    assert validate_careers(doc, nodes, set(skill_bank.roles())) == []
+    assert doc["count"] >= 100
+
+
+def test_skill_names_are_formatted():
+    from backend.app.services.guidance_service import _pretty
+    assert _pretty("rest api") == "REST API"
+    assert _pretty("power bi") == "Power BI"
+    assert _pretty("estimation and costing") == "Estimation and costing"
+    assert _pretty("autocad") == "AutoCAD"
 
 
 @pytest.mark.parametrize("stage,stream,interests,strengths,goal", [

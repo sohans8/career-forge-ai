@@ -19,7 +19,7 @@ Explore every route, find AICTE colleges, ask questions and get your resume ATS-
 <br /><br />
 
 [![CI](https://github.com/sohans8/career-forge-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/sohans8/career-forge-ai/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-47_passing-22c55e)
+![Tests](https://img.shields.io/badge/tests-54_passing-22c55e)
 ![React](https://img.shields.io/badge/React_18-20232a?logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite_6-646CFF?logo=vite&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-0ea5e9?logo=tailwindcss&logoColor=white)
@@ -126,15 +126,16 @@ flowchart LR
 
 ### 📄 Resume Studio
 - Upload a **PDF or DOCX** (up to 5 MB). The file is analysed in memory and not stored.
-- Choose one of **16 target roles**: Software Developer, Full Stack Developer, AI/ML Engineer, Data Scientist, Data Analyst, Mechanical, Civil, Electrical and Electronics Engineer, Diploma Engineer (Fresher), Information Technology, Finance, Finance / Accounting, Sales, Business Development and HR.
+- Choose one of **22 target roles**: Software Developer, Full Stack Developer, AI/ML Engineer, Data Scientist, Data Analyst, Information Technology, Mechanical, Civil, Electrical and Electronics Engineer, Diploma Engineer (Fresher), Graphic / UI Designer, Content Writer / Journalist, Digital Marketing, Teacher / Trainer, Healthcare / Nursing, Legal Associate, Finance, Finance / Accounting, Sales, Business Development and HR.
 - **ATS score out of 100** with four parts: keywords, impact, formatting and completeness.
 - **Matched and missing skills** for the role.
 - **Section feedback** and **bullet rewrites** with a strong action verb and a measurable result.
 - **Learning checklist:** each missing skill comes with free resources (roadmap.sh, SWAYAM/NPTEL, Coursera audit, YouTube) and a mini-project idea.
 
 ### 🎯 Career matching
-- Ranks **923 careers** from the U.S. O*NET database using the student's interests, strengths, goal and stream.
-- Shows the match % (always between 0 and 100), key skills and in-demand technologies for each career.
+- Ranks **107 curated Indian careers**, from software developer and CA to fashion designer, electrician, IAS officer and pilot, using interests, strengths, goal and stream. Interest profiles come from the U.S. O*NET database.
+- Only careers the student's stream can actually lead to are shown.
+- Each career shows the match %, why it fits, the Indian route (exams and courses) and typical pay in INR.
 
 ### 🏫 College search
 - About **7,900 AICTE-listed institutions**: 3,585 diploma, 2,959 engineering and 3,465 management.
@@ -218,7 +219,7 @@ flowchart TB
   subgraph DATA["Data files (backend/data)"]
     D1[(roadmaps_india.json)]
     D2[(aicte_colleges.json)]
-    D3[(onet_skills.json)]
+    D3[(india_careers.json + onet_skills.json)]
     D4[(job_skills_ats.csv)]
     D5[(rag_policies/)]
     D6[(raw/ v1 CSVs + ML model)]
@@ -248,16 +249,22 @@ More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ### Career matching (dashboard)
 
-Each of the 923 O*NET careers gets a score from 0 to 100%:
+Careers come from a curated catalogue of **107 Indian careers** (`india_careers.json`). Each one lists the streams that can lead to it, the roadmap steps it uses, the Indian entry route, typical pay, practical skills and goal keywords.
 
-| Part | Weight | How it is measured |
-|---|---|---|
-| Interest fit | 45% | The career's RIASEC profile (O*NET 1–7 scale mapped to 0–1), weighted 1.0 / 0.8 / 0.6 for the student's 1st, 2nd and 3rd interest |
-| Strengths | 20% | Share of the student's strengths (mapped to O*NET skills) that the career needs |
-| Goal | 20% | Whether words from the student's career goal appear in the career title |
-| Stream fit | 15% | Whether the career belongs to an occupation group that suits the student's stream |
+1. **Stream filter.** Only careers the student's stream can reach are considered. For example, Doctor (MBBS) needs PCB and is never shown to Commerce students.
+2. **Score from 0 to 100%:**
 
-The top 6 careers are shown, together with the most common skill gaps among them and the resume role that best matches the goal.
+   | Part | Weight | How it is measured |
+   |---|---|---|
+   | Interests | 50% | The career's RIASEC profile from O*NET (1–7 scale mapped to 0–1), weighted 1.0 / 0.8 / 0.6 for the 1st, 2nd and 3rd interest, plus a bonus when the career's two strongest types are ones the student picked |
+   | Strengths | 25% | Share of the student's strengths that the career uses |
+   | Goal | 25% | Whether the goal names the career or one of its keywords ("CA", "full stack", "IAS"); generic words like "engineer" alone do not count |
+
+   With very little input the score is capped, so picking one interest alone cannot give 100%. Short skill courses (ITI / NSQF level) rank slightly lower for students who already have 12th or a diploma.
+3. **Selection.** A career the student named as their goal always comes first, marked "Your goal". Matches under 30% or under 60% of the best one are dropped, so the list can be shorter than 6 instead of being padded. At most 3 careers come from one field.
+4. **Explanation.** Each career shows why it fits ("Fits your Creative interest, uses your Drawing & Design strength, open to Arts students"), its route and its typical pay.
+
+The roadmap steps, skills to build, resume role and next actions are then taken from these careers.
 
 ### Roadmap
 
@@ -307,8 +314,9 @@ The score is rule-based and explainable, so it gives the same result every time.
 |---|---|---|
 | `roadmaps_india.json` | 37 steps with exams, eligibility, durations, salaries, streams, college types and official links | Curated (`seed_roadmaps.py`), updated through reviewed patches |
 | `aicte_colleges.json` | About 7,900 institutions with state, district, ownership, programme types, branches and intake | AICTE institutions-with-programmes list |
-| `onet_skills.json` | 923 careers with RIASEC profiles, top skills and hot technologies | O*NET database (U.S. Department of Labor) |
-| `job_skills_ats.csv` | Weighted skills for 16 resume roles | Hugging Face `batuhanmtl/job-skill-set` plus curated lists |
+| `india_careers.json` | 107 Indian careers with eligible streams, roadmap steps, entry route, typical pay, skills, goal keywords and resume role | Curated (`seed_careers.py`) |
+| `onet_skills.json` | 923 occupations with RIASEC interest profiles, used for the curated careers' interest scores | O*NET database (U.S. Department of Labor) |
+| `job_skills_ats.csv` | Weighted skills for 22 resume roles | Hugging Face `batuhanmtl/job-skill-set` plus curated lists |
 | `rag_policies/` | Notes on NEP 2020, diploma and DSE, and entrance exams, plus PDFs collected by the watcher | Curated and official portals |
 | `raw/career_copilot_expanded_dataset/` | Class 10 recommender catalogue: 12 streams, 105 subjects, 76 skills, 59 interests, 104 courses, 200 careers, 1,250 rules | Curated |
 
@@ -318,6 +326,7 @@ The large raw source files are not stored in the repo (see `.gitignore`). Only t
 python -m backend.scripts.fetch_datasets            # build what is missing
 python -m backend.scripts.fetch_datasets --force    # rebuild everything
 python -m backend.scripts.fetch_datasets --audit    # show what is present
+python -m backend.scripts.seed_careers              # rebuild the curated career catalogue
 python -m backend.scripts.validate_data             # schema and integrity checks
 ```
 
@@ -365,10 +374,11 @@ career-forge-ai/
 │   ├── scripts/
 │   │   ├── fetch_datasets.py       builds the datasets
 │   │   ├── seed_roadmaps.py        builds the roadmap graph
+│   │   ├── seed_careers.py         builds the Indian career catalogue
 │   │   ├── validate_data.py        checks every dataset
 │   │   └── update_education_data.py  weekly education-notice watcher
 │   ├── ml/                         training, evaluation and robustness study
-│   └── tests/                      47 pytest tests
+│   └── tests/                      54 pytest tests
 ├── frontend/
 │   └── src/
 │       ├── pages/                  StudentDashboard, RoadmapPage, MentorPage, ResumePage
@@ -448,7 +458,7 @@ Try every endpoint in the browser at [/docs](https://career-copilot-api-lw76.onr
 | GET | `/api/colleges/states` | States with listed colleges |
 | POST | `/api/mentor/chat` | Ask the AI Mentor |
 | GET | `/api/mentor/prompts?stage=` | Suggested questions for a stage |
-| GET | `/api/resume/roles` | The 16 target roles |
+| GET | `/api/resume/roles` | The 22 target roles |
 | POST | `/api/resume/analyze` | Upload a PDF/DOCX `file` with a `target_role` |
 | POST | `/api/v1/recommend` | Class 10 stream recommendation |
 
@@ -479,14 +489,14 @@ curl -X POST https://career-copilot-api-lw76.onrender.com/api/guidance/recommend
        "strengths": ["programming"], "career_goal": "Full stack developer"}'
 ```
 
-Returns `top_careers` (title, match %, skills), `recommended_roadmap`, `skill_gap_summary`, `next_actions` and `suggested_resume_role`.
+Returns `top_careers` (title, match %, why it fits, route, typical pay, skills, `is_goal`), `recommended_roadmap`, `skill_gap_summary`, `next_actions` and `suggested_resume_role`.
 
 ---
 
 ## 🧪 Testing and CI
 
 ```bash
-python -m pytest backend/tests -q        # 47 tests, no internet or keys needed
+python -m pytest backend/tests -q        # 54 tests, no internet or keys needed
 python -m backend.scripts.validate_data  # dataset checks
 cd frontend && npm run build             # production build
 ```
@@ -494,7 +504,7 @@ cd frontend && npm run build             # production build
 | Test file | What it covers |
 |---|---|
 | `test_roadmaps_colleges.py` | Every stage returns a valid graph, stream filters, required fields, invalid input, college search and paging, every step with a college list matches real colleges |
-| `test_guidance_mentor.py` | Quiz, career matching (scores always 0–100%), the mentor with and without AI, provider fallback, retired-model switching, citation clean-up, status and health |
+| `test_guidance_mentor.py` | Quiz, career matching (every stage / stream / interest combination: only stream-eligible careers, valid steps and roles, scores 0–100%, goal career first, weak matches dropped), the mentor with and without AI, provider fallback, retired-model switching, citation clean-up, status and health |
 | `test_resume.py` | PDF and DOCX reading, skill matching, bullet rewrites, upload limits and wrong file types |
 | `test_data_pipeline.py` | Dataset validation and the watcher's safety rules: allowed domains, field filtering and approval before apply |
 

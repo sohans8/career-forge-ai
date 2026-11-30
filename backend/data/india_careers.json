@@ -1,0 +1,4187 @@
+{
+ "schema_version": "1.0",
+ "generated": "2026-11-30",
+ "note": "Curated for Indian students. Routes and salaries are indicative; verify on official portals.",
+ "count": 107,
+ "careers": [
+  {
+   "id": "software_developer",
+   "title": "Software Developer",
+   "domain": "Technology",
+   "soc": "15-1252.00",
+   "code": "ICR",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_cs",
+    "dip_it",
+    "dip_aiml",
+    "dip_ece"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_btech",
+    "a12_emerging",
+    "a10_dip_cs",
+    "a10_dip_it",
+    "ad_dse",
+    "ad_industry"
+   ],
+   "route": "B.Tech/BE in CSE or IT (JEE Main / state CET), BCA + MCA, or Diploma CS → DSE",
+   "salary": "₹4–12 LPA fresher",
+   "strengths": [
+    "programming",
+    "problem_solving",
+    "maths"
+   ],
+   "skills": [
+    "Python or Java",
+    "Data structures",
+    "Git",
+    "SQL"
+   ],
+   "keywords": [
+    "software",
+    "developer",
+    "programmer",
+    "coder",
+    "sde",
+    "app developer",
+    "coding"
+   ],
+   "resume_role": "Software Developer"
+  },
+  {
+   "id": "web_developer",
+   "title": "Full Stack / Web Developer",
+   "domain": "Technology",
+   "soc": "15-1254.00",
+   "code": "CIA",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "commerce",
+    "dip_cs",
+    "dip_it",
+    "dip_aiml"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_btech",
+    "a12_bsc",
+    "a10_dip_cs",
+    "a10_dip_it",
+    "ad_dse",
+    "ad_industry"
+   ],
+   "route": "B.Tech, BCA or B.Sc CS, or Diploma IT/CS, plus a portfolio of live projects",
+   "salary": "₹3.5–10 LPA",
+   "strengths": [
+    "programming",
+    "design",
+    "problem_solving"
+   ],
+   "skills": [
+    "HTML & CSS",
+    "JavaScript",
+    "React",
+    "Node.js"
+   ],
+   "keywords": [
+    "web",
+    "full stack",
+    "frontend",
+    "backend",
+    "website"
+   ],
+   "resume_role": "Full Stack Developer"
+  },
+  {
+   "id": "data_scientist",
+   "title": "Data Scientist",
+   "domain": "Technology",
+   "soc": "15-2051.00",
+   "code": "ICA",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_aiml",
+    "dip_cs"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_emerging",
+    "a12_btech",
+    "a12_bsc",
+    "a10_dip_aiml",
+    "ad_dse"
+   ],
+   "route": "B.Tech AI & Data Science, or B.Sc Statistics / Maths, then projects or an M.Sc",
+   "salary": "₹6–15 LPA",
+   "strengths": [
+    "maths",
+    "programming",
+    "problem_solving",
+    "numbers"
+   ],
+   "skills": [
+    "Python",
+    "Statistics",
+    "Machine learning",
+    "SQL"
+   ],
+   "keywords": [
+    "data science",
+    "data scientist",
+    "big data"
+   ],
+   "resume_role": "Data Scientist"
+  },
+  {
+   "id": "ai_ml_engineer",
+   "title": "AI / ML Engineer",
+   "domain": "Technology",
+   "soc": "15-1221.00",
+   "code": "ICR",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_aiml",
+    "dip_cs",
+    "dip_it"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_emerging",
+    "a12_btech",
+    "a10_dip_aiml",
+    "ad_dse"
+   ],
+   "route": "B.Tech CSE (AI & ML) via JEE Main / state CET, or Diploma AI & ML → DSE",
+   "salary": "₹6–18 LPA",
+   "strengths": [
+    "maths",
+    "programming",
+    "problem_solving"
+   ],
+   "skills": [
+    "Python",
+    "Machine learning",
+    "Deep learning",
+    "PyTorch / TensorFlow"
+   ],
+   "keywords": [
+    "ai",
+    "artificial intelligence",
+    "ml",
+    "machine learning",
+    "deep learning",
+    "chatgpt"
+   ],
+   "resume_role": "AI/ML Engineer"
+  },
+  {
+   "id": "data_analyst",
+   "title": "Data Analyst",
+   "domain": "Technology",
+   "soc": "15-2041.00",
+   "code": "CIE",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "commerce",
+    "dip_cs",
+    "dip_it",
+    "dip_aiml"
+   ],
+   "nodes": [
+    "a12_bsc",
+    "a12_bcom",
+    "a12_bba",
+    "a12_emerging",
+    "a10_dip_aiml",
+    "ad_industry"
+   ],
+   "route": "B.Sc Statistics/CS, BCA, B.Com or BBA (Analytics) plus Excel, SQL and Power BI",
+   "salary": "₹3.5–8 LPA",
+   "strengths": [
+    "numbers",
+    "maths",
+    "problem_solving"
+   ],
+   "skills": [
+    "Excel",
+    "SQL",
+    "Power BI / Tableau",
+    "Statistics"
+   ],
+   "keywords": [
+    "data analyst",
+    "analytics",
+    "business analyst",
+    "excel"
+   ],
+   "resume_role": "Data Analyst"
+  },
+  {
+   "id": "cyber_security",
+   "title": "Cyber Security Analyst",
+   "domain": "Technology",
+   "soc": "15-1212.00",
+   "code": "CIR",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_cs",
+    "dip_it"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_emerging",
+    "a12_btech",
+    "a10_dip_it",
+    "a10_dip_cs",
+    "ad_dse",
+    "ad_industry"
+   ],
+   "route": "B.Tech CSE (Cyber Security) or Diploma IT, plus CEH / CompTIA Security+ certification",
+   "salary": "₹5–14 LPA",
+   "strengths": [
+    "programming",
+    "problem_solving"
+   ],
+   "skills": [
+    "Networking",
+    "Linux",
+    "Ethical hacking",
+    "Security tools"
+   ],
+   "keywords": [
+    "cyber",
+    "security",
+    "hacker",
+    "hacking",
+    "ethical hacker"
+   ],
+   "resume_role": "Information Technology"
+  },
+  {
+   "id": "network_admin",
+   "title": "Network & Systems Administrator",
+   "domain": "Technology",
+   "soc": "15-1244.00",
+   "code": "CRI",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_cs",
+    "dip_it",
+    "dip_ece"
+   ],
+   "nodes": [
+    "a10_dip_it",
+    "a10_dip_cs",
+    "a10_dip_ece",
+    "ad_industry",
+    "ad_dse",
+    "a12_btech"
+   ],
+   "route": "Diploma IT/CS or B.Tech, plus CCNA and cloud certifications",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "hands_on",
+    "problem_solving",
+    "programming"
+   ],
+   "skills": [
+    "Networking",
+    "Linux",
+    "Windows Server",
+    "CCNA"
+   ],
+   "keywords": [
+    "network",
+    "system administrator",
+    "sysadmin",
+    "cloud"
+   ],
+   "resume_role": "Information Technology"
+  },
+  {
+   "id": "it_support",
+   "title": "IT Support Engineer",
+   "domain": "Technology",
+   "soc": "15-1232.00",
+   "code": "CRI",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_cs",
+    "dip_it",
+    "dip_ece",
+    "iti",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_iti",
+    "a10_dip_it",
+    "a10_dip_cs",
+    "ad_industry",
+    "ad_apprentice"
+   ],
+   "route": "Diploma IT/CS or ITI COPA, plus a hardware & networking course",
+   "salary": "₹2–4.5 LPA",
+   "strengths": [
+    "hands_on",
+    "problem_solving",
+    "communication"
+   ],
+   "skills": [
+    "Hardware troubleshooting",
+    "Windows",
+    "Networking basics",
+    "Customer handling"
+   ],
+   "keywords": [
+    "it support",
+    "technical support",
+    "helpdesk",
+    "hardware",
+    "computer repair"
+   ],
+   "resume_role": "Information Technology"
+  },
+  {
+   "id": "game_designer",
+   "title": "Game Designer / Developer",
+   "domain": "Technology",
+   "soc": "15-1255.01",
+   "code": "AIE",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "arts",
+    "commerce",
+    "dip_cs",
+    "dip_it",
+    "dip_aiml"
+   ],
+   "nodes": [
+    "a12_design",
+    "a12_btech",
+    "a12_emerging",
+    "a10_dip_cs"
+   ],
+   "route": "B.Des Game Design (UCEED, NID DAT) or B.Tech CSE, plus a Unity / Unreal portfolio",
+   "salary": "₹3.5–10 LPA",
+   "strengths": [
+    "design",
+    "creativity",
+    "programming"
+   ],
+   "skills": [
+    "Unity or Unreal",
+    "C#",
+    "Game design",
+    "Storytelling"
+   ],
+   "keywords": [
+    "game",
+    "gaming",
+    "game designer",
+    "game developer",
+    "esports"
+   ],
+   "resume_role": "Software Developer"
+  },
+  {
+   "id": "ui_ux_designer",
+   "title": "UI / UX Designer",
+   "domain": "Design & Arts",
+   "soc": "15-1255.00",
+   "code": "AIC",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "arts",
+    "commerce",
+    "dip_cs",
+    "dip_it",
+    "dip_aiml"
+   ],
+   "nodes": [
+    "a12_design",
+    "a12_arts_ba",
+    "a12_btech",
+    "a10_dip_it"
+   ],
+   "route": "B.Des Interaction / Communication Design (UCEED, NID DAT) or any degree plus a UI/UX portfolio",
+   "salary": "₹4–12 LPA",
+   "strengths": [
+    "design",
+    "creativity",
+    "communication"
+   ],
+   "skills": [
+    "Figma",
+    "Wireframing",
+    "User research",
+    "Prototyping"
+   ],
+   "keywords": [
+    "ui",
+    "ux",
+    "product designer",
+    "app design",
+    "interface"
+   ],
+   "resume_role": "Graphic / UI Designer"
+  },
+  {
+   "id": "it_project_manager",
+   "title": "IT Project / Product Manager",
+   "domain": "Technology",
+   "soc": "15-1299.09",
+   "code": "ECI",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "commerce",
+    "dip_cs",
+    "dip_it",
+    "dip_aiml"
+   ],
+   "nodes": [
+    "a12_btech",
+    "a12_bba",
+    "a12_mtech",
+    "ad_dse"
+   ],
+   "route": "B.Tech or BCA, a few years of experience, then an MBA or PMP / Scrum certification",
+   "salary": "₹8–20 LPA (with experience)",
+   "strengths": [
+    "leadership",
+    "communication",
+    "problem_solving"
+   ],
+   "skills": [
+    "Agile & Scrum",
+    "Jira",
+    "Stakeholder management",
+    "Product thinking"
+   ],
+   "keywords": [
+    "project manager",
+    "product manager",
+    "scrum master",
+    "team lead"
+   ],
+   "resume_role": "Business Development"
+  },
+  {
+   "id": "mechanical_engineer",
+   "title": "Mechanical Engineer",
+   "domain": "Engineering",
+   "soc": "17-2141.00",
+   "code": "RIC",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_mech"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_btech",
+    "a10_dip_mech",
+    "ad_dse",
+    "ad_industry"
+   ],
+   "route": "B.Tech Mechanical (JEE Main / state CET) or Diploma Mechanical → DSE",
+   "salary": "₹3.5–8 LPA",
+   "strengths": [
+    "maths",
+    "hands_on",
+    "problem_solving",
+    "science"
+   ],
+   "skills": [
+    "AutoCAD",
+    "SolidWorks",
+    "Thermodynamics",
+    "Manufacturing"
+   ],
+   "keywords": [
+    "mechanical",
+    "machine design",
+    "mechanical engineer"
+   ],
+   "resume_role": "Mechanical Engineer"
+  },
+  {
+   "id": "automobile_engineer",
+   "title": "Automobile / EV Engineer",
+   "domain": "Engineering",
+   "soc": "17-3027.01",
+   "code": "RIC",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_mech"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_btech",
+    "a10_dip_mech",
+    "ad_dse",
+    "ad_industry"
+   ],
+   "route": "B.Tech Automobile / Mechanical or Diploma Automobile / Mechanical → DSE",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "hands_on",
+    "maths",
+    "problem_solving"
+   ],
+   "skills": [
+    "Vehicle systems",
+    "CATIA",
+    "EV technology",
+    "Diagnostics"
+   ],
+   "keywords": [
+    "automobile",
+    "automotive",
+    "car",
+    "ev",
+    "electric vehicle",
+    "vehicle"
+   ],
+   "resume_role": "Mechanical Engineer"
+  },
+  {
+   "id": "civil_engineer",
+   "title": "Civil Engineer",
+   "domain": "Engineering",
+   "soc": "17-2051.00",
+   "code": "RIC",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_civil"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_btech",
+    "a10_dip_civil",
+    "ad_dse",
+    "ad_ssc_je",
+    "ad_state_je"
+   ],
+   "route": "B.Tech Civil (JEE Main / state CET) or Diploma Civil → DSE or SSC JE",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "maths",
+    "hands_on",
+    "problem_solving"
+   ],
+   "skills": [
+    "AutoCAD",
+    "STAAD.Pro",
+    "Surveying",
+    "Estimation"
+   ],
+   "keywords": [
+    "civil",
+    "structural",
+    "building",
+    "infrastructure"
+   ],
+   "resume_role": "Civil Engineer"
+  },
+  {
+   "id": "site_engineer",
+   "title": "Site / Construction Engineer",
+   "domain": "Engineering",
+   "soc": "11-9021.00",
+   "code": "ERC",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_civil"
+   ],
+   "nodes": [
+    "a10_dip_civil",
+    "ad_industry",
+    "ad_dse",
+    "a12_btech"
+   ],
+   "route": "Diploma or B.Tech Civil; start as a site supervisor with a contractor",
+   "salary": "₹2.5–6 LPA",
+   "strengths": [
+    "hands_on",
+    "leadership",
+    "problem_solving"
+   ],
+   "skills": [
+    "Site supervision",
+    "Estimation & costing",
+    "Quantity surveying",
+    "AutoCAD"
+   ],
+   "keywords": [
+    "site engineer",
+    "construction",
+    "contractor",
+    "builder"
+   ],
+   "resume_role": "Civil Engineer"
+  },
+  {
+   "id": "architect",
+   "title": "Architect",
+   "domain": "Engineering",
+   "soc": "17-1011.00",
+   "code": "ARI",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_civil"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_design",
+    "a10_dip_civil"
+   ],
+   "route": "B.Arch (5 years) via NATA or JEE Main Paper 2",
+   "salary": "₹4–10 LPA",
+   "strengths": [
+    "design",
+    "maths",
+    "creativity"
+   ],
+   "skills": [
+    "AutoCAD",
+    "Revit",
+    "SketchUp",
+    "Design studio"
+   ],
+   "keywords": [
+    "architect",
+    "architecture",
+    "building design"
+   ],
+   "resume_role": "Civil Engineer"
+  },
+  {
+   "id": "urban_planner",
+   "title": "Urban / Town Planner",
+   "domain": "Engineering",
+   "soc": "19-3051.00",
+   "code": "IEC",
+   "level": "degree",
+   "streams": [
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_design"
+   ],
+   "route": "B.Plan via JEE Main Paper 2 (Planning), or M.Plan after B.Arch / B.Tech Civil",
+   "salary": "₹4–8 LPA",
+   "strengths": [
+    "design",
+    "problem_solving",
+    "leadership"
+   ],
+   "skills": [
+    "GIS",
+    "AutoCAD",
+    "Urban design",
+    "Policy analysis"
+   ],
+   "keywords": [
+    "urban planning",
+    "town planner",
+    "smart city",
+    "city planning"
+   ],
+   "resume_role": "Civil Engineer"
+  },
+  {
+   "id": "electrical_engineer",
+   "title": "Electrical Engineer",
+   "domain": "Engineering",
+   "soc": "17-2071.00",
+   "code": "RIC",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_elec"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_btech",
+    "a10_dip_elec",
+    "ad_dse",
+    "ad_state_je",
+    "ad_ssc_je"
+   ],
+   "route": "B.Tech Electrical or Diploma Electrical → DSE, or JE exams (MSEB, SSC JE)",
+   "salary": "₹3.5–8 LPA",
+   "strengths": [
+    "maths",
+    "science",
+    "hands_on",
+    "problem_solving"
+   ],
+   "skills": [
+    "Circuit analysis",
+    "PLC",
+    "Power systems",
+    "AutoCAD Electrical"
+   ],
+   "keywords": [
+    "electrical",
+    "power",
+    "electrical engineer",
+    "msedcl",
+    "mseb"
+   ],
+   "resume_role": "Electrical Engineer"
+  },
+  {
+   "id": "electronics_engineer",
+   "title": "Electronics & Telecom Engineer",
+   "domain": "Engineering",
+   "soc": "17-2072.00",
+   "code": "RIC",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_ece"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_btech",
+    "a10_dip_ece",
+    "ad_dse",
+    "ad_rrb_je"
+   ],
+   "route": "B.Tech ECE / E&TC or Diploma E&TC → DSE",
+   "salary": "₹3.5–9 LPA",
+   "strengths": [
+    "maths",
+    "science",
+    "programming",
+    "hands_on"
+   ],
+   "skills": [
+    "Embedded C",
+    "Microcontrollers",
+    "PCB design",
+    "IoT"
+   ],
+   "keywords": [
+    "electronics",
+    "embedded",
+    "vlsi",
+    "iot",
+    "telecom",
+    "chip"
+   ],
+   "resume_role": "Electronics Engineer"
+  },
+  {
+   "id": "robotics_engineer",
+   "title": "Robotics & Automation Engineer",
+   "domain": "Engineering",
+   "soc": "17-2199.08",
+   "code": "RIC",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_ece",
+    "dip_mech",
+    "dip_aiml",
+    "dip_cs"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_emerging",
+    "a12_btech",
+    "a10_dip_ece",
+    "ad_dse"
+   ],
+   "route": "B.Tech Robotics / Mechatronics / ECE, or a relevant diploma → DSE",
+   "salary": "₹4–12 LPA",
+   "strengths": [
+    "programming",
+    "hands_on",
+    "maths"
+   ],
+   "skills": [
+    "ROS",
+    "Python",
+    "Arduino",
+    "Control systems"
+   ],
+   "keywords": [
+    "robotics",
+    "robot",
+    "mechatronics",
+    "automation",
+    "drone"
+   ],
+   "resume_role": "Electronics Engineer"
+  },
+  {
+   "id": "aerospace_engineer",
+   "title": "Aerospace Engineer",
+   "domain": "Engineering",
+   "soc": "17-2011.00",
+   "code": "IRC",
+   "level": "degree",
+   "streams": [
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_btech"
+   ],
+   "route": "B.Tech Aerospace / Aeronautical (JEE Advanced for IITs, IIST for ISRO)",
+   "salary": "₹5–12 LPA",
+   "strengths": [
+    "maths",
+    "science",
+    "problem_solving"
+   ],
+   "skills": [
+    "Aerodynamics",
+    "MATLAB",
+    "CATIA",
+    "CFD"
+   ],
+   "keywords": [
+    "aerospace",
+    "aeronautical",
+    "aircraft",
+    "isro",
+    "rocket",
+    "space"
+   ],
+   "resume_role": "Mechanical Engineer"
+  },
+  {
+   "id": "chemical_engineer",
+   "title": "Chemical Engineer",
+   "domain": "Engineering",
+   "soc": "17-2041.00",
+   "code": "RIC",
+   "level": "degree",
+   "streams": [
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_btech"
+   ],
+   "route": "B.Tech Chemical (JEE Main / state CET)",
+   "salary": "₹4–9 LPA",
+   "strengths": [
+    "science",
+    "maths",
+    "problem_solving"
+   ],
+   "skills": [
+    "Process design",
+    "Aspen Plus",
+    "Thermodynamics",
+    "Plant safety"
+   ],
+   "keywords": [
+    "chemical",
+    "process",
+    "petroleum",
+    "refinery"
+   ],
+   "resume_role": "Mechanical Engineer"
+  },
+  {
+   "id": "renewable_engineer",
+   "title": "Renewable Energy Engineer",
+   "domain": "Engineering",
+   "soc": "17-2199.11",
+   "code": "RIC",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_elec",
+    "dip_mech"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_btech",
+    "a10_dip_elec",
+    "ad_dse",
+    "ad_industry"
+   ],
+   "route": "B.Tech or Diploma Electrical / Mechanical plus solar PV training (NISE, Skill India)",
+   "salary": "₹3–8 LPA",
+   "strengths": [
+    "science",
+    "hands_on",
+    "problem_solving"
+   ],
+   "skills": [
+    "Solar PV design",
+    "Power systems",
+    "AutoCAD",
+    "Energy audit"
+   ],
+   "keywords": [
+    "solar",
+    "renewable",
+    "green energy",
+    "wind energy",
+    "clean energy"
+   ],
+   "resume_role": "Electrical Engineer"
+  },
+  {
+   "id": "quality_engineer",
+   "title": "Quality / Production Engineer",
+   "domain": "Engineering",
+   "soc": "17-2112.00",
+   "code": "CIR",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_mech",
+    "dip_elec",
+    "dip_ece"
+   ],
+   "nodes": [
+    "a10_dip_mech",
+    "a12_btech",
+    "ad_industry",
+    "ad_dse"
+   ],
+   "route": "Diploma or B.Tech Mechanical / Production, plus Six Sigma / Lean certification",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "problem_solving",
+    "numbers",
+    "hands_on"
+   ],
+   "skills": [
+    "Quality control",
+    "Six Sigma",
+    "Lean manufacturing",
+    "Excel"
+   ],
+   "keywords": [
+    "quality",
+    "production",
+    "industrial",
+    "manufacturing",
+    "six sigma"
+   ],
+   "resume_role": "Mechanical Engineer"
+  },
+  {
+   "id": "junior_engineer",
+   "title": "Junior Engineer (Govt: SSC, RRB, State)",
+   "domain": "Government & Defence",
+   "soc": "17-3022.00",
+   "code": "RCI",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_civil",
+    "dip_mech",
+    "dip_elec",
+    "dip_ece",
+    "dip_cs",
+    "dip_it"
+   ],
+   "nodes": [
+    "ad_ssc_je",
+    "ad_rrb_je",
+    "ad_state_je",
+    "a10_dip_civil",
+    "a10_dip_mech",
+    "a10_dip_elec"
+   ],
+   "route": "Engineering diploma or B.Tech → SSC JE, RRB JE or state JE / PSU exams",
+   "salary": "Pay Level 6 (₹35,400+ basic per month)",
+   "strengths": [
+    "maths",
+    "problem_solving",
+    "numbers"
+   ],
+   "skills": [
+    "Branch fundamentals",
+    "Reasoning",
+    "General awareness",
+    "Mock tests"
+   ],
+   "keywords": [
+    "junior engineer",
+    "je",
+    "government job",
+    "govt job",
+    "railway",
+    "ssc",
+    "psu",
+    "sarkari"
+   ],
+   "resume_role": "Diploma Engineer (Fresher)"
+  },
+  {
+   "id": "draughtsman",
+   "title": "CAD Draughtsman",
+   "domain": "Engineering",
+   "soc": "17-3011.00",
+   "code": "RCA",
+   "level": "degree",
+   "streams": [
+    "dip_civil",
+    "dip_mech",
+    "iti",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_iti",
+    "a10_dip_civil",
+    "a10_dip_mech",
+    "ad_industry",
+    "ad_apprentice"
+   ],
+   "route": "ITI Draughtsman (Civil / Mechanical) or a diploma, plus AutoCAD certification",
+   "salary": "₹2–4.5 LPA",
+   "strengths": [
+    "design",
+    "hands_on"
+   ],
+   "skills": [
+    "AutoCAD",
+    "Technical drawing",
+    "Revit",
+    "Measurements"
+   ],
+   "keywords": [
+    "draughtsman",
+    "draftsman",
+    "drafter",
+    "cad",
+    "drawing"
+   ],
+   "resume_role": "Diploma Engineer (Fresher)"
+  },
+  {
+   "id": "surveyor",
+   "title": "Land / Quantity Surveyor",
+   "domain": "Engineering",
+   "soc": "17-1022.00",
+   "code": "CRI",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "dip_civil",
+    "iti"
+   ],
+   "nodes": [
+    "a10_dip_civil",
+    "a10_iti",
+    "ad_industry",
+    "ad_ssc_je"
+   ],
+   "route": "Diploma Civil or ITI Surveyor, plus Total Station / GIS training",
+   "salary": "₹2.5–5 LPA",
+   "strengths": [
+    "maths",
+    "numbers",
+    "hands_on"
+   ],
+   "skills": [
+    "Total Station",
+    "AutoCAD",
+    "Estimation",
+    "GIS"
+   ],
+   "keywords": [
+    "surveyor",
+    "survey",
+    "quantity surveyor",
+    "estimation",
+    "gis"
+   ],
+   "resume_role": "Civil Engineer"
+  },
+  {
+   "id": "electrician",
+   "title": "Electrician",
+   "domain": "Skilled Trades",
+   "soc": "47-2111.00",
+   "code": "RCI",
+   "level": "skill",
+   "streams": [
+    "iti",
+    "vocational",
+    "dip_elec"
+   ],
+   "nodes": [
+    "a10_iti",
+    "a10_vocational",
+    "ad_apprentice",
+    "ad_industry"
+   ],
+   "route": "ITI Electrician (2 years, NCVT) → apprenticeship → wireman / electrician licence",
+   "salary": "₹1.8–4 LPA (more as a contractor)",
+   "strengths": [
+    "hands_on",
+    "problem_solving"
+   ],
+   "skills": [
+    "House & industrial wiring",
+    "Safety",
+    "Troubleshooting",
+    "Electrical panels"
+   ],
+   "keywords": [
+    "electrician",
+    "wiring",
+    "wireman"
+   ],
+   "resume_role": "Diploma Engineer (Fresher)"
+  },
+  {
+   "id": "auto_mechanic",
+   "title": "Automobile Mechanic / Service Technician",
+   "domain": "Skilled Trades",
+   "soc": "49-3023.00",
+   "code": "RCI",
+   "level": "skill",
+   "streams": [
+    "iti",
+    "vocational",
+    "dip_mech"
+   ],
+   "nodes": [
+    "a10_iti",
+    "a10_vocational",
+    "ad_apprentice",
+    "ad_industry"
+   ],
+   "route": "ITI Mechanic Motor Vehicle → apprenticeship at a company service centre",
+   "salary": "₹1.8–4 LPA",
+   "strengths": [
+    "hands_on",
+    "problem_solving"
+   ],
+   "skills": [
+    "Engine diagnostics",
+    "Servicing",
+    "EV basics",
+    "Customer handling"
+   ],
+   "keywords": [
+    "mechanic",
+    "bike",
+    "car repair",
+    "service technician",
+    "garage"
+   ],
+   "resume_role": "Diploma Engineer (Fresher)"
+  },
+  {
+   "id": "cnc_machinist",
+   "title": "CNC Machinist / Fitter",
+   "domain": "Skilled Trades",
+   "soc": "51-4041.00",
+   "code": "RCI",
+   "level": "skill",
+   "streams": [
+    "iti",
+    "vocational",
+    "dip_mech"
+   ],
+   "nodes": [
+    "a10_iti",
+    "ad_apprentice",
+    "ad_industry",
+    "a10_dip_mech"
+   ],
+   "route": "ITI Fitter / Machinist or Diploma Mechanical, plus an apprenticeship (NAPS)",
+   "salary": "₹1.8–4 LPA",
+   "strengths": [
+    "hands_on",
+    "numbers"
+   ],
+   "skills": [
+    "CNC programming",
+    "Machining",
+    "Measuring instruments",
+    "Workshop safety"
+   ],
+   "keywords": [
+    "cnc",
+    "machinist",
+    "fitter",
+    "turner",
+    "factory"
+   ],
+   "resume_role": "Diploma Engineer (Fresher)"
+  },
+  {
+   "id": "welder",
+   "title": "Welder / Fabricator",
+   "domain": "Skilled Trades",
+   "soc": "51-4121.00",
+   "code": "RCI",
+   "level": "skill",
+   "streams": [
+    "iti",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_iti",
+    "ad_apprentice",
+    "ad_industry"
+   ],
+   "route": "ITI Welder (1 year) plus certification; shipyards, construction and jobs abroad",
+   "salary": "₹1.8–4 LPA",
+   "strengths": [
+    "hands_on"
+   ],
+   "skills": [
+    "Arc welding",
+    "MIG / TIG welding",
+    "Blueprint reading",
+    "Safety"
+   ],
+   "keywords": [
+    "welder",
+    "welding",
+    "fabrication",
+    "fabricator"
+   ],
+   "resume_role": "Diploma Engineer (Fresher)"
+  },
+  {
+   "id": "ac_technician",
+   "title": "AC & Refrigeration Technician",
+   "domain": "Skilled Trades",
+   "soc": "49-9021.00",
+   "code": "RCI",
+   "level": "skill",
+   "streams": [
+    "iti",
+    "vocational",
+    "dip_mech",
+    "dip_elec"
+   ],
+   "nodes": [
+    "a10_iti",
+    "a10_vocational",
+    "ad_apprentice",
+    "ad_industry"
+   ],
+   "route": "ITI Refrigeration & Air-Conditioning Mechanic (2 years)",
+   "salary": "₹1.8–4 LPA",
+   "strengths": [
+    "hands_on",
+    "problem_solving"
+   ],
+   "skills": [
+    "HVAC systems",
+    "Refrigerant handling",
+    "Electrical basics",
+    "Servicing"
+   ],
+   "keywords": [
+    "ac",
+    "air conditioning",
+    "refrigeration",
+    "hvac"
+   ],
+   "resume_role": "Diploma Engineer (Fresher)"
+  },
+  {
+   "id": "plumber",
+   "title": "Plumber",
+   "domain": "Skilled Trades",
+   "soc": "47-2152.00",
+   "code": "RCI",
+   "level": "skill",
+   "streams": [
+    "iti",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_iti",
+    "a10_vocational",
+    "ad_apprentice"
+   ],
+   "route": "ITI Plumber (1 year) or an NSQF plumbing course",
+   "salary": "₹1.5–3.5 LPA (more self-employed)",
+   "strengths": [
+    "hands_on"
+   ],
+   "skills": [
+    "Pipe fitting",
+    "Sanitary installation",
+    "Leak repair",
+    "Reading drawings"
+   ],
+   "keywords": [
+    "plumber",
+    "plumbing"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "electronics_repair",
+   "title": "Electronics & Mobile Repair Technician",
+   "domain": "Skilled Trades",
+   "soc": "49-2022.00",
+   "code": "RCI",
+   "level": "skill",
+   "streams": [
+    "iti",
+    "vocational",
+    "dip_ece"
+   ],
+   "nodes": [
+    "a10_iti",
+    "a10_vocational",
+    "ad_industry",
+    "ad_apprentice"
+   ],
+   "route": "ITI Electronics Mechanic or an NSQF mobile-repair course",
+   "salary": "₹1.5–3.5 LPA (more self-employed)",
+   "strengths": [
+    "hands_on",
+    "problem_solving"
+   ],
+   "skills": [
+    "Soldering",
+    "Circuit repair",
+    "Diagnostics",
+    "Customer handling"
+   ],
+   "keywords": [
+    "mobile repair",
+    "electronics repair",
+    "tv repair",
+    "technician"
+   ],
+   "resume_role": "Diploma Engineer (Fresher)"
+  },
+  {
+   "id": "solar_technician",
+   "title": "Solar PV Technician",
+   "domain": "Skilled Trades",
+   "soc": "47-2231.00",
+   "code": "RCI",
+   "level": "skill",
+   "streams": [
+    "iti",
+    "vocational",
+    "dip_elec"
+   ],
+   "nodes": [
+    "a10_vocational",
+    "a10_iti",
+    "ad_apprentice",
+    "ad_industry"
+   ],
+   "route": "Suryamitra course (NISE) or ITI Electrician plus solar training",
+   "salary": "₹1.8–3.5 LPA",
+   "strengths": [
+    "hands_on",
+    "science"
+   ],
+   "skills": [
+    "Solar panel installation",
+    "Wiring",
+    "Safety",
+    "Maintenance"
+   ],
+   "keywords": [
+    "solar technician",
+    "solar panel",
+    "suryamitra"
+   ],
+   "resume_role": "Diploma Engineer (Fresher)"
+  },
+  {
+   "id": "computer_operator",
+   "title": "Computer Operator / Data Entry",
+   "domain": "Business & Finance",
+   "soc": "43-9021.00",
+   "code": "CRE",
+   "level": "skill",
+   "streams": [
+    "iti",
+    "vocational",
+    "commerce",
+    "arts"
+   ],
+   "nodes": [
+    "a10_iti",
+    "a10_vocational",
+    "ad_industry"
+   ],
+   "route": "ITI COPA (1 year) or a computer course with good typing speed",
+   "salary": "₹1.5–3 LPA",
+   "strengths": [
+    "numbers"
+   ],
+   "skills": [
+    "MS Office",
+    "Typing",
+    "Tally",
+    "Data entry"
+   ],
+   "keywords": [
+    "computer operator",
+    "data entry",
+    "copa",
+    "typing",
+    "office assistant"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "instrument_technician",
+   "title": "Instrumentation Technician",
+   "domain": "Engineering",
+   "soc": "17-3023.00",
+   "code": "RIC",
+   "level": "degree",
+   "streams": [
+    "iti",
+    "dip_ece",
+    "dip_elec"
+   ],
+   "nodes": [
+    "a10_iti",
+    "a10_dip_ece",
+    "a10_dip_elec",
+    "ad_apprentice",
+    "ad_industry"
+   ],
+   "route": "ITI Instrument Mechanic or Diploma Instrumentation / E&TC → process plants, refineries and power stations",
+   "salary": "₹2.5–5 LPA",
+   "strengths": [
+    "hands_on",
+    "problem_solving",
+    "science"
+   ],
+   "skills": [
+    "Calibration",
+    "Sensors & transmitters",
+    "PLC basics",
+    "Process control"
+   ],
+   "keywords": [
+    "instrumentation",
+    "instrument mechanic",
+    "calibration",
+    "plant technician"
+   ],
+   "resume_role": "Electronics Engineer"
+  },
+  {
+   "id": "garment_technician",
+   "title": "Tailor / Garment Technician",
+   "domain": "Design & Arts",
+   "soc": "51-6052.00",
+   "code": "RAC",
+   "level": "skill",
+   "streams": [
+    "iti",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_iti",
+    "a10_vocational",
+    "ad_apprentice",
+    "ad_industry"
+   ],
+   "route": "ITI Sewing Technology or Fashion Design & Technology trade → garment units or your own boutique",
+   "salary": "₹1.5–3.5 LPA (more with a boutique)",
+   "strengths": [
+    "creativity",
+    "hands_on",
+    "design"
+   ],
+   "skills": [
+    "Pattern cutting",
+    "Sewing machines",
+    "Garment finishing",
+    "Measurements"
+   ],
+   "keywords": [
+    "tailor",
+    "tailoring",
+    "garment",
+    "boutique",
+    "stitching",
+    "dress making"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "patient_care_assistant",
+   "title": "Patient Care / General Duty Assistant",
+   "domain": "Healthcare",
+   "soc": "31-1131.00",
+   "code": "SRC",
+   "level": "skill",
+   "streams": [
+    "vocational",
+    "iti"
+   ],
+   "nodes": [
+    "a10_vocational",
+    "a10_iti",
+    "ad_industry"
+   ],
+   "route": "NSQF General Duty Assistant course (Healthcare Sector Skill Council), then hospital or home-care jobs",
+   "salary": "₹1.5–3 LPA",
+   "strengths": [
+    "communication",
+    "teamwork",
+    "hands_on"
+   ],
+   "skills": [
+    "Patient care",
+    "First aid",
+    "Hygiene",
+    "Vital signs"
+   ],
+   "keywords": [
+    "patient care",
+    "general duty assistant",
+    "ward assistant",
+    "home care",
+    "caretaker"
+   ],
+   "resume_role": "Healthcare / Nursing"
+  },
+  {
+   "id": "iti_instructor",
+   "title": "ITI / Polytechnic Instructor",
+   "domain": "Education & Social",
+   "soc": "25-1194.00",
+   "code": "SRI",
+   "level": "degree",
+   "streams": [
+    "iti",
+    "dip_cs",
+    "dip_it",
+    "dip_aiml",
+    "dip_mech",
+    "dip_civil",
+    "dip_ece",
+    "dip_elec"
+   ],
+   "nodes": [
+    "a10_iti",
+    "ad_industry",
+    "ad_dse"
+   ],
+   "route": "ITI or diploma + Craft Instructor Training (CITS) at an NSTI; B.Tech / M.Tech for polytechnic lecturer posts",
+   "salary": "₹3–6 LPA (government pay is higher)",
+   "strengths": [
+    "communication",
+    "teamwork",
+    "hands_on"
+   ],
+   "skills": [
+    "Trade / branch skills",
+    "Lesson planning",
+    "Workshop demonstration",
+    "Assessment"
+   ],
+   "keywords": [
+    "instructor",
+    "craft instructor",
+    "polytechnic lecturer",
+    "teacher",
+    "teaching"
+   ],
+   "resume_role": "Teacher / Trainer"
+  },
+  {
+   "id": "industrial_designer",
+   "title": "Product / Industrial Designer",
+   "domain": "Design & Arts",
+   "soc": "27-1021.00",
+   "code": "ARI",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "arts",
+    "commerce",
+    "dip_mech",
+    "dip_ece",
+    "dip_elec",
+    "dip_civil"
+   ],
+   "nodes": [
+    "a12_design",
+    "ad_dse",
+    "a10_dip_mech"
+   ],
+   "route": "B.Des Product / Industrial Design via UCEED, NID DAT or CEED; diploma holders can apply to B.Des",
+   "salary": "₹4–10 LPA",
+   "strengths": [
+    "design",
+    "creativity",
+    "hands_on"
+   ],
+   "skills": [
+    "Sketching",
+    "CAD (SolidWorks / Fusion 360)",
+    "Prototyping",
+    "Design thinking"
+   ],
+   "keywords": [
+    "product designer",
+    "industrial designer",
+    "product design",
+    "furniture design"
+   ],
+   "resume_role": "Graphic / UI Designer"
+  },
+  {
+   "id": "technical_writer",
+   "title": "Technical Writer",
+   "domain": "Media & Communication",
+   "soc": "27-3042.00",
+   "code": "CAI",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "arts",
+    "commerce",
+    "dip_cs",
+    "dip_it",
+    "dip_aiml",
+    "dip_mech",
+    "dip_civil",
+    "dip_ece",
+    "dip_elec"
+   ],
+   "nodes": [
+    "ad_industry",
+    "a12_arts_ba",
+    "a12_btech"
+   ],
+   "route": "Any degree or diploma in a technical field, plus writing samples (manuals, how-to guides)",
+   "salary": "₹3.5–8 LPA",
+   "strengths": [
+    "communication",
+    "creativity",
+    "programming"
+   ],
+   "skills": [
+    "Documentation",
+    "Markdown / DITA",
+    "Diagrams",
+    "Editing"
+   ],
+   "keywords": [
+    "technical writer",
+    "documentation",
+    "manual"
+   ],
+   "resume_role": "Content Writer / Journalist"
+  },
+  {
+   "id": "doctor",
+   "title": "Doctor (MBBS)",
+   "domain": "Healthcare",
+   "soc": "29-1216.00",
+   "code": "ISR",
+   "level": "degree",
+   "streams": [
+    "science_pcb"
+   ],
+   "nodes": [
+    "a10_sci_pcb",
+    "a12_mbbs"
+   ],
+   "route": "NEET-UG → MBBS (5.5 years incl. internship) → NEET-PG for MD / MS",
+   "salary": "₹8–20 LPA after MBBS (higher after PG)",
+   "strengths": [
+    "science",
+    "communication",
+    "problem_solving"
+   ],
+   "skills": [
+    "Biology",
+    "Patient care",
+    "Diagnosis",
+    "Empathy"
+   ],
+   "keywords": [
+    "doctor",
+    "mbbs",
+    "physician",
+    "surgeon",
+    "medical"
+   ],
+   "resume_role": "Healthcare / Nursing"
+  },
+  {
+   "id": "dentist",
+   "title": "Dentist (BDS)",
+   "domain": "Healthcare",
+   "soc": "29-1021.00",
+   "code": "IRS",
+   "level": "degree",
+   "streams": [
+    "science_pcb"
+   ],
+   "nodes": [
+    "a10_sci_pcb",
+    "a12_mbbs"
+   ],
+   "route": "NEET-UG → BDS (5 years) → MDS",
+   "salary": "₹4–10 LPA",
+   "strengths": [
+    "science",
+    "hands_on",
+    "communication"
+   ],
+   "skills": [
+    "Oral anatomy",
+    "Clinical procedures",
+    "Patient care",
+    "Hand skills"
+   ],
+   "keywords": [
+    "dentist",
+    "bds",
+    "dental"
+   ],
+   "resume_role": "Healthcare / Nursing"
+  },
+  {
+   "id": "veterinarian",
+   "title": "Veterinary Doctor",
+   "domain": "Healthcare",
+   "soc": "29-1131.00",
+   "code": "RIC",
+   "level": "degree",
+   "streams": [
+    "science_pcb"
+   ],
+   "nodes": [
+    "a10_sci_pcb",
+    "a12_mbbs"
+   ],
+   "route": "NEET-UG → B.V.Sc & A.H. (5.5 years)",
+   "salary": "₹4–8 LPA",
+   "strengths": [
+    "science",
+    "hands_on"
+   ],
+   "skills": [
+    "Animal anatomy",
+    "Diagnosis",
+    "Surgery basics",
+    "Animal handling"
+   ],
+   "keywords": [
+    "vet",
+    "veterinary",
+    "animal doctor",
+    "animals"
+   ],
+   "resume_role": "Healthcare / Nursing"
+  },
+  {
+   "id": "nurse",
+   "title": "Nurse",
+   "domain": "Healthcare",
+   "soc": "29-1141.00",
+   "code": "SCI",
+   "level": "degree",
+   "streams": [
+    "science_pcb"
+   ],
+   "nodes": [
+    "a10_sci_pcb",
+    "a12_pharm"
+   ],
+   "route": "B.Sc Nursing (4 years, state / AIIMS entrance) or GNM diploma",
+   "salary": "₹3–6 LPA (higher abroad)",
+   "strengths": [
+    "science",
+    "communication",
+    "teamwork"
+   ],
+   "skills": [
+    "Patient care",
+    "First aid",
+    "Medication",
+    "Infection control"
+   ],
+   "keywords": [
+    "nurse",
+    "nursing",
+    "gnm",
+    "staff nurse"
+   ],
+   "resume_role": "Healthcare / Nursing"
+  },
+  {
+   "id": "pharmacist",
+   "title": "Pharmacist",
+   "domain": "Healthcare",
+   "soc": "29-1051.00",
+   "code": "ISC",
+   "level": "degree",
+   "streams": [
+    "science_pcb",
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_sci_pcb",
+    "a12_pharm",
+    "a10_dip_pharm"
+   ],
+   "route": "D.Pharm (2 years) or B.Pharm (4 years) via state CET; register with the State Pharmacy Council",
+   "salary": "₹2.5–6 LPA",
+   "strengths": [
+    "science",
+    "numbers"
+   ],
+   "skills": [
+    "Pharmacology",
+    "Drug dispensing",
+    "Regulatory basics",
+    "Patient counselling"
+   ],
+   "keywords": [
+    "pharmacist",
+    "pharmacy",
+    "b.pharm",
+    "d.pharm",
+    "medical store",
+    "pharma"
+   ],
+   "resume_role": "Healthcare / Nursing"
+  },
+  {
+   "id": "physiotherapist",
+   "title": "Physiotherapist",
+   "domain": "Healthcare",
+   "soc": "29-1123.00",
+   "code": "SIR",
+   "level": "degree",
+   "streams": [
+    "science_pcb"
+   ],
+   "nodes": [
+    "a10_sci_pcb",
+    "a12_pharm"
+   ],
+   "route": "BPT (4.5 years) via state CET or merit",
+   "salary": "₹3–6 LPA",
+   "strengths": [
+    "science",
+    "hands_on",
+    "communication"
+   ],
+   "skills": [
+    "Anatomy",
+    "Exercise therapy",
+    "Rehabilitation",
+    "Patient care"
+   ],
+   "keywords": [
+    "physiotherapist",
+    "physio",
+    "sports injury",
+    "rehabilitation"
+   ],
+   "resume_role": "Healthcare / Nursing"
+  },
+  {
+   "id": "lab_technician",
+   "title": "Medical Lab Technologist",
+   "domain": "Healthcare",
+   "soc": "29-2011.00",
+   "code": "IRC",
+   "level": "degree",
+   "streams": [
+    "science_pcb"
+   ],
+   "nodes": [
+    "a10_sci_pcb",
+    "a12_pharm",
+    "a12_bsc"
+   ],
+   "route": "DMLT (2 years) or B.Sc Medical Laboratory Technology",
+   "salary": "₹2–4.5 LPA",
+   "strengths": [
+    "science",
+    "numbers"
+   ],
+   "skills": [
+    "Sample testing",
+    "Lab equipment",
+    "Pathology basics",
+    "Accuracy"
+   ],
+   "keywords": [
+    "lab technician",
+    "pathology",
+    "dmlt",
+    "laboratory"
+   ],
+   "resume_role": "Healthcare / Nursing"
+  },
+  {
+   "id": "radiology_tech",
+   "title": "Radiology / Imaging Technologist",
+   "domain": "Healthcare",
+   "soc": "29-2034.00",
+   "code": "RCI",
+   "level": "degree",
+   "streams": [
+    "science_pcb"
+   ],
+   "nodes": [
+    "a10_sci_pcb",
+    "a12_pharm",
+    "a12_bsc"
+   ],
+   "route": "B.Sc Radiology / Medical Imaging Technology",
+   "salary": "₹2.5–5 LPA",
+   "strengths": [
+    "science",
+    "hands_on"
+   ],
+   "skills": [
+    "X-ray & CT operation",
+    "Radiation safety",
+    "Patient positioning",
+    "Anatomy"
+   ],
+   "keywords": [
+    "radiology",
+    "x-ray",
+    "mri",
+    "ct scan",
+    "imaging"
+   ],
+   "resume_role": "Healthcare / Nursing"
+  },
+  {
+   "id": "dietitian",
+   "title": "Dietitian / Nutritionist",
+   "domain": "Healthcare",
+   "soc": "29-1031.00",
+   "code": "SIE",
+   "level": "degree",
+   "streams": [
+    "science_pcb"
+   ],
+   "nodes": [
+    "a10_sci_pcb",
+    "a12_bsc",
+    "a12_pharm"
+   ],
+   "route": "B.Sc Food & Nutrition or Dietetics → M.Sc",
+   "salary": "₹2.5–6 LPA",
+   "strengths": [
+    "science",
+    "communication"
+   ],
+   "skills": [
+    "Nutrition science",
+    "Diet planning",
+    "Counselling",
+    "Food safety"
+   ],
+   "keywords": [
+    "dietitian",
+    "nutritionist",
+    "nutrition",
+    "diet"
+   ],
+   "resume_role": "Healthcare / Nursing"
+  },
+  {
+   "id": "hospital_admin",
+   "title": "Hospital / Healthcare Administrator",
+   "domain": "Healthcare",
+   "soc": "11-9111.00",
+   "code": "ECS",
+   "level": "degree",
+   "streams": [
+    "science_pcb",
+    "commerce"
+   ],
+   "nodes": [
+    "a10_sci_pcb",
+    "a12_bba",
+    "a12_pharm"
+   ],
+   "route": "BHA or BBA Hospital Management → MHA / MBA Healthcare",
+   "salary": "₹4–9 LPA",
+   "strengths": [
+    "leadership",
+    "communication",
+    "numbers"
+   ],
+   "skills": [
+    "Hospital operations",
+    "Healthcare laws",
+    "Budgeting",
+    "Team management"
+   ],
+   "keywords": [
+    "hospital administrator",
+    "healthcare management",
+    "hospital manager"
+   ],
+   "resume_role": "Business Development"
+  },
+  {
+   "id": "medical_rep",
+   "title": "Medical Representative",
+   "domain": "Business & Finance",
+   "soc": "41-4011.00",
+   "code": "ECI",
+   "level": "degree",
+   "streams": [
+    "science_pcb",
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_sci_pcb",
+    "a12_pharm",
+    "a12_bsc"
+   ],
+   "route": "B.Pharm or B.Sc, then joining a pharma company's sales team",
+   "salary": "₹2.5–6 LPA + incentives",
+   "strengths": [
+    "communication",
+    "leadership",
+    "science"
+   ],
+   "skills": [
+    "Product knowledge",
+    "Doctor relations",
+    "Negotiation",
+    "Reporting"
+   ],
+   "keywords": [
+    "medical representative",
+    "mr",
+    "pharma sales"
+   ],
+   "resume_role": "Sales"
+  },
+  {
+   "id": "research_scientist",
+   "title": "Research Scientist (Physics / Chemistry)",
+   "domain": "Science & Research",
+   "soc": "19-2012.00",
+   "code": "IRC",
+   "level": "degree",
+   "streams": [
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_bsc"
+   ],
+   "route": "B.Sc or BS-MS (IISER Aptitude Test, NEST, CUET-UG) → M.Sc → PhD (CSIR-NET / GATE)",
+   "salary": "₹6–12 LPA (ISRO, BARC, DRDO scientist posts)",
+   "strengths": [
+    "science",
+    "maths",
+    "problem_solving"
+   ],
+   "skills": [
+    "Physics / Chemistry",
+    "Lab methods",
+    "Data analysis",
+    "Scientific writing"
+   ],
+   "keywords": [
+    "scientist",
+    "research",
+    "physics",
+    "chemistry",
+    "isro",
+    "drdo",
+    "barc"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "biotechnologist",
+   "title": "Biotechnologist / Life Scientist",
+   "domain": "Science & Research",
+   "soc": "19-1029.02",
+   "code": "ICR",
+   "level": "degree",
+   "streams": [
+    "science_pcb",
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_sci_pcb",
+    "a12_bsc",
+    "a12_btech"
+   ],
+   "route": "B.Sc or B.Tech Biotechnology → M.Sc → research (CSIR-NET, GATE)",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "science",
+    "problem_solving"
+   ],
+   "skills": [
+    "Lab techniques",
+    "PCR",
+    "Bioinformatics",
+    "Research methods"
+   ],
+   "keywords": [
+    "biotech",
+    "biotechnology",
+    "genetics",
+    "microbiology",
+    "life science"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "forensic_scientist",
+   "title": "Forensic Scientist",
+   "domain": "Science & Research",
+   "soc": "19-4092.00",
+   "code": "IRC",
+   "level": "degree",
+   "streams": [
+    "science_pcb",
+    "science_pcm"
+   ],
+   "nodes": [
+    "a12_bsc"
+   ],
+   "route": "B.Sc Forensic Science (e.g. National Forensic Sciences University) → M.Sc",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "science",
+    "problem_solving"
+   ],
+   "skills": [
+    "Crime-scene analysis",
+    "Chemistry",
+    "Lab methods",
+    "Report writing"
+   ],
+   "keywords": [
+    "forensic",
+    "crime lab",
+    "crime scene",
+    "investigation"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "environmental_scientist",
+   "title": "Environmental Scientist",
+   "domain": "Science & Research",
+   "soc": "19-2041.00",
+   "code": "IRC",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "science_pcb"
+   ],
+   "nodes": [
+    "a12_bsc"
+   ],
+   "route": "B.Sc Environmental Science → M.Sc",
+   "salary": "₹3–6 LPA",
+   "strengths": [
+    "science",
+    "problem_solving"
+   ],
+   "skills": [
+    "Field sampling",
+    "Environmental laws",
+    "GIS",
+    "Data analysis"
+   ],
+   "keywords": [
+    "environment",
+    "climate",
+    "ecology",
+    "pollution",
+    "sustainability"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "agriculture_officer",
+   "title": "Agriculture Officer / Agronomist",
+   "domain": "Science & Research",
+   "soc": "19-1013.00",
+   "code": "IRC",
+   "level": "degree",
+   "streams": [
+    "science_pcb",
+    "science_pcm"
+   ],
+   "nodes": [
+    "a12_bsc"
+   ],
+   "route": "B.Sc Agriculture (ICAR via CUET-UG or state CET) → state Agriculture Officer exams",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "science",
+    "hands_on"
+   ],
+   "skills": [
+    "Crop science",
+    "Soil testing",
+    "Farm management",
+    "Field work"
+   ],
+   "keywords": [
+    "agriculture",
+    "farming",
+    "agronomy",
+    "horticulture",
+    "krishi"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "actuary",
+   "title": "Actuary",
+   "domain": "Business & Finance",
+   "soc": "15-2011.00",
+   "code": "CIE",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "commerce"
+   ],
+   "nodes": [
+    "a12_bsc",
+    "a12_bcom"
+   ],
+   "route": "Graduation in Maths / Statistics plus Institute of Actuaries of India exams (start with ACET)",
+   "salary": "₹6–20 LPA",
+   "strengths": [
+    "maths",
+    "numbers",
+    "problem_solving"
+   ],
+   "skills": [
+    "Probability",
+    "Statistics",
+    "Excel",
+    "Risk modelling"
+   ],
+   "keywords": [
+    "actuary",
+    "actuarial",
+    "insurance maths"
+   ],
+   "resume_role": "Finance"
+  },
+  {
+   "id": "chartered_accountant",
+   "title": "Chartered Accountant (CA)",
+   "domain": "Business & Finance",
+   "soc": "13-2011.00",
+   "code": "CEI",
+   "level": "degree",
+   "streams": [
+    "commerce",
+    "arts",
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_commerce",
+    "a12_ca",
+    "a12_bcom"
+   ],
+   "route": "CA Foundation → Intermediate → Articleship → Final (ICAI)",
+   "salary": "₹7–15 LPA when newly qualified",
+   "strengths": [
+    "numbers",
+    "maths",
+    "problem_solving"
+   ],
+   "skills": [
+    "Accounting",
+    "Taxation & GST",
+    "Auditing",
+    "Tally"
+   ],
+   "keywords": [
+    "ca",
+    "chartered accountant",
+    "audit",
+    "auditor",
+    "tax consultant"
+   ],
+   "resume_role": "Finance / Accounting"
+  },
+  {
+   "id": "company_secretary",
+   "title": "Company Secretary (CS)",
+   "domain": "Business & Finance",
+   "soc": "13-1041.00",
+   "code": "CEI",
+   "level": "degree",
+   "streams": [
+    "commerce",
+    "arts",
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_commerce",
+    "a12_cs",
+    "a12_bcom"
+   ],
+   "route": "CSEET → CS Executive → CS Professional (ICSI)",
+   "salary": "₹4–10 LPA",
+   "strengths": [
+    "communication",
+    "numbers"
+   ],
+   "skills": [
+    "Company law",
+    "Compliance",
+    "Corporate governance",
+    "Drafting"
+   ],
+   "keywords": [
+    "company secretary",
+    "icsi",
+    "compliance",
+    "corporate law"
+   ],
+   "resume_role": "Legal Associate"
+  },
+  {
+   "id": "accountant",
+   "title": "Accountant / Tax Assistant",
+   "domain": "Business & Finance",
+   "soc": "43-3031.00",
+   "code": "CEI",
+   "level": "degree",
+   "streams": [
+    "commerce",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_commerce",
+    "a12_bcom",
+    "a10_vocational"
+   ],
+   "route": "B.Com plus Tally and GST certification",
+   "salary": "₹2.5–5 LPA",
+   "strengths": [
+    "numbers"
+   ],
+   "skills": [
+    "Tally",
+    "GST",
+    "Excel",
+    "Bookkeeping"
+   ],
+   "keywords": [
+    "accountant",
+    "accounts",
+    "tally",
+    "gst",
+    "bookkeeping"
+   ],
+   "resume_role": "Finance / Accounting"
+  },
+  {
+   "id": "financial_analyst",
+   "title": "Financial / Investment Analyst",
+   "domain": "Business & Finance",
+   "soc": "13-2051.00",
+   "code": "CEI",
+   "level": "degree",
+   "streams": [
+    "commerce",
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_commerce",
+    "a12_bcom",
+    "a12_bba",
+    "a12_mtech"
+   ],
+   "route": "B.Com, BBA or B.Sc → CFA or MBA Finance",
+   "salary": "₹4–10 LPA",
+   "strengths": [
+    "numbers",
+    "maths",
+    "problem_solving"
+   ],
+   "skills": [
+    "Financial modelling",
+    "Excel",
+    "Valuation",
+    "Accounting"
+   ],
+   "keywords": [
+    "financial analyst",
+    "investment",
+    "stock market",
+    "equity",
+    "finance",
+    "investment banker"
+   ],
+   "resume_role": "Finance"
+  },
+  {
+   "id": "banker",
+   "title": "Bank Officer (PO / Clerk)",
+   "domain": "Business & Finance",
+   "soc": "13-2072.00",
+   "code": "CES",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "science_pcb",
+    "commerce",
+    "arts"
+   ],
+   "nodes": [
+    "a12_bcom",
+    "a12_arts_ba",
+    "a12_bsc",
+    "a12_bba"
+   ],
+   "route": "Any graduation → IBPS PO / Clerk, SBI PO or RBI Grade B exams",
+   "salary": "₹4.5–8 LPA (PO)",
+   "strengths": [
+    "numbers",
+    "communication"
+   ],
+   "skills": [
+    "Quantitative aptitude",
+    "Reasoning",
+    "Banking awareness",
+    "English"
+   ],
+   "keywords": [
+    "bank",
+    "banking",
+    "ibps",
+    "sbi",
+    "bank po",
+    "clerk"
+   ],
+   "resume_role": "Finance"
+  },
+  {
+   "id": "marketing_manager",
+   "title": "Marketing Manager",
+   "domain": "Business & Finance",
+   "soc": "11-2021.00",
+   "code": "ECI",
+   "level": "degree",
+   "streams": [
+    "commerce",
+    "arts",
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_commerce",
+    "a12_bba",
+    "a12_bcom",
+    "a12_arts_ba",
+    "a12_mtech"
+   ],
+   "route": "BBA, BMS or B.Com → MBA Marketing (CAT, MAT, state CET)",
+   "salary": "₹4–12 LPA",
+   "strengths": [
+    "communication",
+    "leadership",
+    "creativity"
+   ],
+   "skills": [
+    "Market research",
+    "Branding",
+    "Digital marketing",
+    "Presentation"
+   ],
+   "keywords": [
+    "marketing",
+    "brand manager",
+    "advertising"
+   ],
+   "resume_role": "Digital Marketing"
+  },
+  {
+   "id": "digital_marketer",
+   "title": "Digital Marketing Specialist",
+   "domain": "Media & Communication",
+   "soc": "13-1161.01",
+   "code": "ECI",
+   "level": "degree",
+   "streams": [
+    "commerce",
+    "arts",
+    "science_pcm",
+    "vocational"
+   ],
+   "nodes": [
+    "a12_bba",
+    "a12_arts_ba",
+    "a12_bcom",
+    "a10_vocational"
+   ],
+   "route": "Any degree plus Google / Meta digital-marketing certifications and live projects",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "communication",
+    "creativity",
+    "numbers"
+   ],
+   "skills": [
+    "SEO",
+    "Social media",
+    "Google Ads",
+    "Analytics"
+   ],
+   "keywords": [
+    "digital marketing",
+    "seo",
+    "social media",
+    "influencer",
+    "content creator",
+    "youtuber"
+   ],
+   "resume_role": "Digital Marketing"
+  },
+  {
+   "id": "hr_manager",
+   "title": "HR Manager",
+   "domain": "Business & Finance",
+   "soc": "13-1071.00",
+   "code": "ECS",
+   "level": "degree",
+   "streams": [
+    "commerce",
+    "arts"
+   ],
+   "nodes": [
+    "a12_bba",
+    "a12_arts_ba",
+    "a12_mtech"
+   ],
+   "route": "BBA or BA Psychology → MBA HR",
+   "salary": "₹3.5–8 LPA",
+   "strengths": [
+    "communication",
+    "leadership",
+    "teamwork"
+   ],
+   "skills": [
+    "Recruitment",
+    "Payroll",
+    "Labour laws",
+    "Employee relations"
+   ],
+   "keywords": [
+    "hr",
+    "human resource",
+    "recruiter",
+    "talent acquisition"
+   ],
+   "resume_role": "HR"
+  },
+  {
+   "id": "sales_executive",
+   "title": "Sales / Business Development Executive",
+   "domain": "Business & Finance",
+   "soc": "41-4012.00",
+   "code": "ECS",
+   "level": "degree",
+   "streams": [
+    "commerce",
+    "arts",
+    "science_pcm",
+    "vocational",
+    "dip_cs",
+    "dip_it",
+    "dip_aiml",
+    "dip_mech",
+    "dip_civil",
+    "dip_ece",
+    "dip_elec"
+   ],
+   "nodes": [
+    "a12_bba",
+    "a12_bcom",
+    "a10_vocational",
+    "ad_industry"
+   ],
+   "route": "Any degree or diploma; BBA / MBA helps you grow faster",
+   "salary": "₹3–7 LPA + incentives",
+   "strengths": [
+    "communication",
+    "leadership"
+   ],
+   "skills": [
+    "Negotiation",
+    "CRM",
+    "Lead generation",
+    "Presentation"
+   ],
+   "keywords": [
+    "sales",
+    "business development",
+    "bde",
+    "marketing executive"
+   ],
+   "resume_role": "Sales"
+  },
+  {
+   "id": "entrepreneur",
+   "title": "Entrepreneur / Startup Founder",
+   "domain": "Business & Finance",
+   "soc": "11-1011.00",
+   "code": "ECS",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "science_pcb",
+    "commerce",
+    "arts",
+    "dip_cs",
+    "dip_it",
+    "dip_aiml",
+    "dip_mech",
+    "dip_civil",
+    "dip_ece",
+    "dip_elec",
+    "iti",
+    "vocational"
+   ],
+   "nodes": [
+    "a12_bba",
+    "a12_bcom",
+    "ad_industry",
+    "a10_vocational"
+   ],
+   "route": "Any degree or skill (BBA or B.Tech helps) plus Startup India support, incubators and college E-Cells",
+   "salary": "Varies widely",
+   "strengths": [
+    "leadership",
+    "communication",
+    "creativity"
+   ],
+   "skills": [
+    "Business planning",
+    "Sales",
+    "Finance basics",
+    "Networking"
+   ],
+   "keywords": [
+    "entrepreneur",
+    "business",
+    "startup",
+    "founder",
+    "own business",
+    "businessman"
+   ],
+   "resume_role": "Business Development"
+  },
+  {
+   "id": "supply_chain",
+   "title": "Logistics & Supply Chain Executive",
+   "domain": "Business & Finance",
+   "soc": "11-3071.04",
+   "code": "ECR",
+   "level": "degree",
+   "streams": [
+    "commerce",
+    "science_pcm",
+    "dip_mech"
+   ],
+   "nodes": [
+    "a12_bba",
+    "a12_bcom",
+    "ad_industry"
+   ],
+   "route": "BBA / B.Com (Logistics) → MBA Operations",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "numbers",
+    "problem_solving",
+    "leadership"
+   ],
+   "skills": [
+    "Inventory management",
+    "SAP / ERP",
+    "Logistics planning",
+    "Excel"
+   ],
+   "keywords": [
+    "logistics",
+    "supply chain",
+    "operations",
+    "warehouse"
+   ],
+   "resume_role": "Business Development"
+  },
+  {
+   "id": "economist",
+   "title": "Economist",
+   "domain": "Science & Research",
+   "soc": "19-3011.00",
+   "code": "ICE",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "commerce",
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_arts_ba",
+    "a12_bsc"
+   ],
+   "route": "BA / B.Sc Economics (via CUET-UG) → MA → Indian Economic Service (UPSC) or research",
+   "salary": "₹5–12 LPA",
+   "strengths": [
+    "maths",
+    "numbers",
+    "problem_solving"
+   ],
+   "skills": [
+    "Econometrics",
+    "Statistics",
+    "Policy analysis",
+    "Excel"
+   ],
+   "keywords": [
+    "economist",
+    "economics",
+    "economy"
+   ],
+   "resume_role": "Data Analyst"
+  },
+  {
+   "id": "hotel_manager",
+   "title": "Hotel & Hospitality Manager",
+   "domain": "Hospitality & Services",
+   "soc": "11-9081.00",
+   "code": "ESC",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "science_pcb",
+    "commerce",
+    "arts",
+    "vocational"
+   ],
+   "nodes": [
+    "a12_bba",
+    "a10_vocational"
+   ],
+   "route": "B.Sc Hospitality & Hotel Administration via NCHM JEE (IHMs)",
+   "salary": "₹2.5–6 LPA",
+   "strengths": [
+    "communication",
+    "leadership",
+    "teamwork"
+   ],
+   "skills": [
+    "Guest service",
+    "Front office",
+    "Food & beverage",
+    "Operations"
+   ],
+   "keywords": [
+    "hotel",
+    "hospitality",
+    "hotel management",
+    "resort"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "chef",
+   "title": "Chef",
+   "domain": "Hospitality & Services",
+   "soc": "35-1011.00",
+   "code": "ERC",
+   "level": "degree",
+   "streams": [
+    "vocational",
+    "iti",
+    "arts",
+    "commerce"
+   ],
+   "nodes": [
+    "a10_vocational",
+    "a12_bba"
+   ],
+   "route": "Diploma / degree in Culinary Arts or Hotel Management (NCHM JEE)",
+   "salary": "₹2–5 LPA",
+   "strengths": [
+    "creativity",
+    "hands_on"
+   ],
+   "skills": [
+    "Cooking techniques",
+    "Food safety",
+    "Menu planning",
+    "Kitchen management"
+   ],
+   "keywords": [
+    "chef",
+    "cook",
+    "culinary",
+    "bakery",
+    "baker"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "event_manager",
+   "title": "Event Manager",
+   "domain": "Hospitality & Services",
+   "soc": "13-1121.00",
+   "code": "ECS",
+   "level": "degree",
+   "streams": [
+    "commerce",
+    "arts",
+    "vocational"
+   ],
+   "nodes": [
+    "a12_bba",
+    "a12_arts_ba",
+    "a10_vocational"
+   ],
+   "route": "BBA / BMS in Event Management or a diploma, plus hands-on event experience",
+   "salary": "₹2.5–6 LPA",
+   "strengths": [
+    "leadership",
+    "communication",
+    "creativity"
+   ],
+   "skills": [
+    "Planning",
+    "Vendor management",
+    "Budgeting",
+    "Client handling"
+   ],
+   "keywords": [
+    "event",
+    "wedding planner",
+    "event management"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "lawyer",
+   "title": "Lawyer / Advocate",
+   "domain": "Law & Government",
+   "soc": "23-1011.00",
+   "code": "ECI",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "science_pcb",
+    "commerce",
+    "arts"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a10_commerce",
+    "a12_law"
+   ],
+   "route": "5-year BA LLB / BBA LLB via CLAT (NLUs), AILET or state CET; or a 3-year LLB after graduation",
+   "salary": "₹3–10 LPA (top firms pay much more)",
+   "strengths": [
+    "communication",
+    "problem_solving",
+    "leadership"
+   ],
+   "skills": [
+    "Legal research",
+    "Drafting",
+    "Argumentation",
+    "Case law"
+   ],
+   "keywords": [
+    "lawyer",
+    "advocate",
+    "law",
+    "legal",
+    "llb",
+    "judge",
+    "clat"
+   ],
+   "resume_role": "Legal Associate"
+  },
+  {
+   "id": "civil_servant",
+   "title": "Civil Services (IAS / IPS / IFS)",
+   "domain": "Law & Government",
+   "soc": "11-1031.00",
+   "code": "ESI",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "science_pcb",
+    "commerce",
+    "arts"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_arts_ba",
+    "a12_bsc",
+    "a12_bcom",
+    "a12_btech"
+   ],
+   "route": "Any graduation → UPSC Civil Services Exam (Prelims, Mains, Interview)",
+   "salary": "Pay Level 10 (₹56,100+ basic per month)",
+   "strengths": [
+    "leadership",
+    "communication",
+    "problem_solving"
+   ],
+   "skills": [
+    "Current affairs",
+    "Essay writing",
+    "Polity & history",
+    "Ethics"
+   ],
+   "keywords": [
+    "ias",
+    "ips",
+    "ifs",
+    "upsc",
+    "civil services",
+    "collector",
+    "government officer"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "govt_officer",
+   "title": "Government Officer (SSC CGL / State PSC)",
+   "domain": "Law & Government",
+   "soc": "43-9061.00",
+   "code": "CES",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "science_pcb",
+    "commerce",
+    "arts"
+   ],
+   "nodes": [
+    "a12_arts_ba",
+    "a12_bcom",
+    "a12_bsc"
+   ],
+   "route": "Any graduation → SSC CGL, state PSC (e.g. MPSC) or other recruitment exams",
+   "salary": "Pay Level 4–8",
+   "strengths": [
+    "numbers",
+    "problem_solving"
+   ],
+   "skills": [
+    "Quantitative aptitude",
+    "Reasoning",
+    "General awareness",
+    "English"
+   ],
+   "keywords": [
+    "ssc",
+    "cgl",
+    "government job",
+    "govt job",
+    "sarkari",
+    "mpsc",
+    "tax inspector"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "police_officer",
+   "title": "Police Officer",
+   "domain": "Government & Defence",
+   "soc": "33-3051.00",
+   "code": "RCE",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "science_pcb",
+    "commerce",
+    "arts"
+   ],
+   "nodes": [
+    "a12_arts_ba",
+    "a12_defence",
+    "a12_bsc"
+   ],
+   "route": "State police recruitment (constable / SI) after 12th or graduation; DSP via state PSC; IPS via UPSC",
+   "salary": "₹3.5–8 LPA",
+   "strengths": [
+    "leadership",
+    "hands_on",
+    "teamwork"
+   ],
+   "skills": [
+    "Physical fitness",
+    "Law basics",
+    "Reasoning",
+    "Communication"
+   ],
+   "keywords": [
+    "police",
+    "inspector",
+    "sub inspector",
+    "constable",
+    "cop"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "defence_officer",
+   "title": "Defence Officer (Army / Navy / Air Force)",
+   "domain": "Government & Defence",
+   "soc": null,
+   "code": "RES",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "arts",
+    "commerce"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_defence"
+   ],
+   "route": "NDA after 12th (UPSC; PCM needed for Navy and Air Force) or CDS / AFCAT after graduation → SSB interview",
+   "salary": "Lieutenant: Pay Level 10 (₹56,100+ basic per month)",
+   "strengths": [
+    "leadership",
+    "teamwork",
+    "hands_on"
+   ],
+   "skills": [
+    "Physical fitness",
+    "Leadership",
+    "Mathematics",
+    "General awareness"
+   ],
+   "keywords": [
+    "army",
+    "navy",
+    "air force",
+    "defence",
+    "nda",
+    "soldier",
+    "military"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "policy_analyst",
+   "title": "Policy Analyst / Political Scientist",
+   "domain": "Law & Government",
+   "soc": "19-3094.00",
+   "code": "IAE",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "commerce"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_arts_ba"
+   ],
+   "route": "BA Political Science (via CUET-UG) → MA (e.g. JNU, DU) → think tanks, research or civil services",
+   "salary": "₹4–9 LPA",
+   "strengths": [
+    "communication",
+    "problem_solving"
+   ],
+   "skills": [
+    "Research",
+    "Policy writing",
+    "Data analysis",
+    "Public speaking"
+   ],
+   "keywords": [
+    "politics",
+    "policy",
+    "political science",
+    "think tank",
+    "politician"
+   ],
+   "resume_role": "Content Writer / Journalist"
+  },
+  {
+   "id": "graphic_designer",
+   "title": "Graphic Designer",
+   "domain": "Design & Arts",
+   "soc": "27-1024.00",
+   "code": "ACE",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "commerce",
+    "science_pcm",
+    "science_pcb",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_design",
+    "a12_arts_ba",
+    "a10_vocational"
+   ],
+   "route": "B.Des / BFA Applied Art (NID DAT, UCEED, CUET-UG) or a design diploma, plus a portfolio",
+   "salary": "₹2.5–7 LPA",
+   "strengths": [
+    "design",
+    "creativity"
+   ],
+   "skills": [
+    "Photoshop",
+    "Illustrator",
+    "Typography",
+    "Branding"
+   ],
+   "keywords": [
+    "graphic designer",
+    "graphic design",
+    "logo",
+    "poster",
+    "designer"
+   ],
+   "resume_role": "Graphic / UI Designer"
+  },
+  {
+   "id": "fashion_designer",
+   "title": "Fashion Designer",
+   "domain": "Design & Arts",
+   "soc": "27-1022.00",
+   "code": "ARE",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "commerce",
+    "science_pcm",
+    "science_pcb",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_design",
+    "a10_vocational"
+   ],
+   "route": "B.Des Fashion via NIFT, NID or Pearl Academy entrance tests",
+   "salary": "₹3–8 LPA",
+   "strengths": [
+    "design",
+    "creativity"
+   ],
+   "skills": [
+    "Fashion illustration",
+    "Pattern making",
+    "Textiles",
+    "CLO3D"
+   ],
+   "keywords": [
+    "fashion",
+    "clothing",
+    "nift",
+    "apparel",
+    "stylist",
+    "boutique"
+   ],
+   "resume_role": "Graphic / UI Designer"
+  },
+  {
+   "id": "interior_designer",
+   "title": "Interior Designer",
+   "domain": "Design & Arts",
+   "soc": "27-1025.00",
+   "code": "ARC",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "commerce",
+    "science_pcm",
+    "dip_civil",
+    "iti",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_design",
+    "a10_dip_civil",
+    "a10_iti",
+    "a10_vocational"
+   ],
+   "route": "B.Des / B.Sc Interior Design, a diploma in interior design, or the ITI Interior Design & Decoration trade",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "design",
+    "creativity",
+    "hands_on"
+   ],
+   "skills": [
+    "AutoCAD",
+    "SketchUp",
+    "3ds Max",
+    "Space planning"
+   ],
+   "keywords": [
+    "interior",
+    "interior design",
+    "home decor"
+   ],
+   "resume_role": "Graphic / UI Designer"
+  },
+  {
+   "id": "animator",
+   "title": "Animator / VFX Artist",
+   "domain": "Design & Arts",
+   "soc": "27-1014.00",
+   "code": "ARC",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "commerce",
+    "science_pcm",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_design",
+    "a12_arts_ba",
+    "a10_vocational"
+   ],
+   "route": "B.Des Animation (NID) or B.Sc Animation & VFX, plus a showreel",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "design",
+    "creativity",
+    "programming"
+   ],
+   "skills": [
+    "Blender / Maya",
+    "After Effects",
+    "Storyboarding",
+    "3D modelling"
+   ],
+   "keywords": [
+    "animation",
+    "animator",
+    "vfx",
+    "3d",
+    "cartoon",
+    "anime"
+   ],
+   "resume_role": "Graphic / UI Designer"
+  },
+  {
+   "id": "fine_artist",
+   "title": "Fine Artist / Illustrator",
+   "domain": "Design & Arts",
+   "soc": "27-1013.00",
+   "code": "AIR",
+   "level": "degree",
+   "streams": [
+    "arts"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_design"
+   ],
+   "route": "BFA (Bachelor of Fine Arts), e.g. Sir JJ School of Art, MSU Baroda, College of Art Delhi",
+   "salary": "₹2–6 LPA (freelance varies)",
+   "strengths": [
+    "creativity",
+    "design"
+   ],
+   "skills": [
+    "Drawing",
+    "Painting",
+    "Digital illustration",
+    "Art history"
+   ],
+   "keywords": [
+    "artist",
+    "painting",
+    "painter",
+    "fine arts",
+    "sculptor",
+    "illustrator",
+    "drawing"
+   ],
+   "resume_role": "Graphic / UI Designer"
+  },
+  {
+   "id": "photographer",
+   "title": "Photographer",
+   "domain": "Design & Arts",
+   "soc": "27-4021.00",
+   "code": "RAC",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "commerce",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_vocational",
+    "a12_arts_ba",
+    "a12_design"
+   ],
+   "route": "A diploma or degree in photography, or any degree plus a strong portfolio",
+   "salary": "₹2–6 LPA (freelance varies)",
+   "strengths": [
+    "creativity",
+    "hands_on"
+   ],
+   "skills": [
+    "Camera handling",
+    "Lighting",
+    "Lightroom",
+    "Editing"
+   ],
+   "keywords": [
+    "photographer",
+    "photography",
+    "camera",
+    "wedding photography"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "film_maker",
+   "title": "Film Maker / Director",
+   "domain": "Media & Communication",
+   "soc": "27-2012.00",
+   "code": "AEC",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "commerce",
+    "science_pcm",
+    "science_pcb"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_arts_ba",
+    "a12_design"
+   ],
+   "route": "BA Mass Media / Film Studies, FTII or SRFTI courses, and work as an assistant on sets",
+   "salary": "₹3–10 LPA (varies widely)",
+   "strengths": [
+    "creativity",
+    "leadership",
+    "communication"
+   ],
+   "skills": [
+    "Scriptwriting",
+    "Direction",
+    "Cinematography",
+    "Editing"
+   ],
+   "keywords": [
+    "film",
+    "director",
+    "cinema",
+    "movie",
+    "filmmaker",
+    "bollywood"
+   ],
+   "resume_role": "Content Writer / Journalist"
+  },
+  {
+   "id": "video_editor",
+   "title": "Video Editor",
+   "domain": "Media & Communication",
+   "soc": "27-4032.00",
+   "code": "ACR",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "commerce",
+    "science_pcm",
+    "vocational"
+   ],
+   "nodes": [
+    "a12_arts_ba",
+    "a10_vocational",
+    "a12_design"
+   ],
+   "route": "Any degree plus a video-editing course (Premiere Pro, DaVinci Resolve)",
+   "salary": "₹2.5–6 LPA",
+   "strengths": [
+    "creativity",
+    "design"
+   ],
+   "skills": [
+    "Premiere Pro",
+    "DaVinci Resolve",
+    "After Effects",
+    "Storytelling"
+   ],
+   "keywords": [
+    "video editor",
+    "video editing",
+    "youtube",
+    "reels"
+   ],
+   "resume_role": "Graphic / UI Designer"
+  },
+  {
+   "id": "musician",
+   "title": "Musician / Singer",
+   "domain": "Design & Arts",
+   "soc": "27-2042.00",
+   "code": "AES",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_arts_ba"
+   ],
+   "route": "BA / BPA Music and years of training (classical or contemporary)",
+   "salary": "Varies widely",
+   "strengths": [
+    "creativity"
+   ],
+   "skills": [
+    "Vocal / instrument skill",
+    "Music theory",
+    "Performance",
+    "Recording software"
+   ],
+   "keywords": [
+    "music",
+    "singer",
+    "musician",
+    "composer",
+    "band"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "actor",
+   "title": "Actor / Performing Artist",
+   "domain": "Design & Arts",
+   "soc": "27-2011.00",
+   "code": "AES",
+   "level": "degree",
+   "streams": [
+    "arts"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_arts_ba"
+   ],
+   "route": "BA Theatre / Performing Arts or National School of Drama, plus workshops and auditions",
+   "salary": "Varies widely",
+   "strengths": [
+    "creativity",
+    "communication"
+   ],
+   "skills": [
+    "Acting",
+    "Voice & diction",
+    "Movement",
+    "Improvisation"
+   ],
+   "keywords": [
+    "actor",
+    "acting",
+    "theatre",
+    "drama",
+    "actress"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "journalist",
+   "title": "Journalist / News Reporter",
+   "domain": "Media & Communication",
+   "soc": "27-3023.00",
+   "code": "AIE",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "science_pcb",
+    "commerce",
+    "arts"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_arts_ba"
+   ],
+   "route": "BA Journalism & Mass Communication (e.g. IIMC; CUET-UG or college tests)",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "communication",
+    "creativity"
+   ],
+   "skills": [
+    "Reporting",
+    "Writing",
+    "Editing",
+    "Video storytelling"
+   ],
+   "keywords": [
+    "journalist",
+    "journalism",
+    "news",
+    "reporter",
+    "news anchor",
+    "mass media"
+   ],
+   "resume_role": "Content Writer / Journalist"
+  },
+  {
+   "id": "content_writer",
+   "title": "Content Writer / Copywriter",
+   "domain": "Media & Communication",
+   "soc": "27-3043.00",
+   "code": "AEC",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "science_pcb",
+    "commerce",
+    "arts",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_arts_ba"
+   ],
+   "route": "BA English / Mass Communication or any degree, plus a writing portfolio and SEO basics",
+   "salary": "₹2.5–6 LPA",
+   "strengths": [
+    "communication",
+    "creativity"
+   ],
+   "skills": [
+    "Writing",
+    "SEO",
+    "Editing",
+    "Research"
+   ],
+   "keywords": [
+    "writer",
+    "content",
+    "blogger",
+    "author",
+    "copywriter",
+    "writing"
+   ],
+   "resume_role": "Content Writer / Journalist"
+  },
+  {
+   "id": "pr_specialist",
+   "title": "Public Relations Specialist",
+   "domain": "Media & Communication",
+   "soc": "27-3031.00",
+   "code": "EAS",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "commerce"
+   ],
+   "nodes": [
+    "a12_arts_ba",
+    "a12_bba"
+   ],
+   "route": "BA Mass Communication / PR → MBA Communications",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "communication",
+    "leadership"
+   ],
+   "skills": [
+    "Media relations",
+    "Writing",
+    "Event coordination",
+    "Social media"
+   ],
+   "keywords": [
+    "public relations",
+    "pr",
+    "corporate communication"
+   ],
+   "resume_role": "Digital Marketing"
+  },
+  {
+   "id": "translator",
+   "title": "Translator / Interpreter",
+   "domain": "Media & Communication",
+   "soc": "27-3091.00",
+   "code": "CAS",
+   "level": "degree",
+   "streams": [
+    "arts"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_arts_ba"
+   ],
+   "route": "BA in a foreign language (e.g. JNU, DU, EFLU) plus language certification",
+   "salary": "₹3–8 LPA",
+   "strengths": [
+    "communication"
+   ],
+   "skills": [
+    "Foreign language",
+    "Translation tools",
+    "Writing",
+    "Cultural knowledge"
+   ],
+   "keywords": [
+    "translator",
+    "interpreter",
+    "foreign language",
+    "german",
+    "japanese",
+    "french"
+   ],
+   "resume_role": "Content Writer / Journalist"
+  },
+  {
+   "id": "teacher",
+   "title": "Teacher / Lecturer",
+   "domain": "Education & Social",
+   "soc": "25-2031.00",
+   "code": "SAE",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "science_pcb",
+    "commerce",
+    "arts"
+   ],
+   "nodes": [
+    "a12_arts_ba",
+    "a12_bsc",
+    "a12_bcom"
+   ],
+   "route": "Graduation → B.Ed (2 years) or 4-year ITEP → CTET / state TET; NET / SET for college lecturer",
+   "salary": "₹3–7 LPA (government pay is higher)",
+   "strengths": [
+    "communication",
+    "teamwork"
+   ],
+   "skills": [
+    "Subject knowledge",
+    "Lesson planning",
+    "Classroom management",
+    "Assessment"
+   ],
+   "keywords": [
+    "teacher",
+    "teaching",
+    "professor",
+    "lecturer",
+    "tutor",
+    "b.ed"
+   ],
+   "resume_role": "Teacher / Trainer"
+  },
+  {
+   "id": "corporate_trainer",
+   "title": "Corporate / Technical Trainer",
+   "domain": "Education & Social",
+   "soc": "13-1151.00",
+   "code": "SIC",
+   "level": "degree",
+   "streams": [
+    "commerce",
+    "arts",
+    "science_pcm",
+    "dip_cs",
+    "dip_it",
+    "dip_aiml",
+    "dip_mech",
+    "dip_civil",
+    "dip_ece",
+    "dip_elec"
+   ],
+   "nodes": [
+    "a12_bba",
+    "ad_industry",
+    "a12_arts_ba"
+   ],
+   "route": "A degree or diploma in your field, work experience, then a training certification",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "communication",
+    "teamwork",
+    "leadership"
+   ],
+   "skills": [
+    "Presentation",
+    "Instructional design",
+    "Subject expertise",
+    "Coaching"
+   ],
+   "keywords": [
+    "trainer",
+    "corporate trainer",
+    "technical trainer",
+    "coach"
+   ],
+   "resume_role": "Teacher / Trainer"
+  },
+  {
+   "id": "psychologist",
+   "title": "Psychologist / Counsellor",
+   "domain": "Education & Social",
+   "soc": "19-3033.00",
+   "code": "SIC",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "science_pcb",
+    "commerce",
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_arts_ba",
+    "a12_bsc"
+   ],
+   "route": "BA / B.Sc Psychology → MA / M.Sc → M.Phil Clinical Psychology (RCI) for clinical practice",
+   "salary": "₹3–8 LPA",
+   "strengths": [
+    "communication",
+    "teamwork",
+    "problem_solving"
+   ],
+   "skills": [
+    "Counselling",
+    "Psychological assessment",
+    "Research methods",
+    "Empathy"
+   ],
+   "keywords": [
+    "psychologist",
+    "psychology",
+    "counsellor",
+    "therapist",
+    "mental health"
+   ],
+   "resume_role": "Teacher / Trainer"
+  },
+  {
+   "id": "career_counsellor",
+   "title": "Career / School Counsellor",
+   "domain": "Education & Social",
+   "soc": "21-1012.00",
+   "code": "SCE",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "commerce",
+    "science_pcb"
+   ],
+   "nodes": [
+    "a12_arts_ba"
+   ],
+   "route": "BA Psychology → MA Counselling Psychology or a career-counselling certification",
+   "salary": "₹3–6 LPA",
+   "strengths": [
+    "communication",
+    "teamwork"
+   ],
+   "skills": [
+    "Counselling",
+    "Aptitude testing",
+    "Career information",
+    "Listening"
+   ],
+   "keywords": [
+    "career counsellor",
+    "school counsellor",
+    "guidance"
+   ],
+   "resume_role": "Teacher / Trainer"
+  },
+  {
+   "id": "social_worker",
+   "title": "Social Worker / NGO Professional",
+   "domain": "Education & Social",
+   "soc": "21-1021.00",
+   "code": "SCI",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "commerce",
+    "science_pcb"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_arts_ba"
+   ],
+   "route": "BSW → MSW (e.g. TISS, Delhi School of Social Work)",
+   "salary": "₹2.5–6 LPA",
+   "strengths": [
+    "communication",
+    "teamwork",
+    "leadership"
+   ],
+   "skills": [
+    "Community work",
+    "Case management",
+    "Programme planning",
+    "Field research"
+   ],
+   "keywords": [
+    "social work",
+    "ngo",
+    "social worker",
+    "community",
+    "social service"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "archaeologist",
+   "title": "Archaeologist / Historian",
+   "domain": "Science & Research",
+   "soc": "19-3091.00",
+   "code": "IAR",
+   "level": "degree",
+   "streams": [
+    "arts"
+   ],
+   "nodes": [
+    "a10_arts",
+    "a12_arts_ba"
+   ],
+   "route": "BA History → MA Archaeology / Ancient History → ASI or museum roles",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "problem_solving",
+    "communication"
+   ],
+   "skills": [
+    "Research",
+    "Field excavation",
+    "Documentation",
+    "History"
+   ],
+   "keywords": [
+    "history",
+    "archaeology",
+    "archaeologist",
+    "museum",
+    "heritage"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "pilot",
+   "title": "Commercial Pilot",
+   "domain": "Aviation & Marine",
+   "soc": "53-2011.00",
+   "code": "RCE",
+   "level": "degree",
+   "streams": [
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_defence"
+   ],
+   "route": "12th PCM → DGCA Class 1 medical → CPL training at a flying school (200 hours), or Air Force via NDA / AFCAT",
+   "salary": "₹10–25 LPA after type rating",
+   "strengths": [
+    "science",
+    "maths",
+    "hands_on",
+    "leadership"
+   ],
+   "skills": [
+    "Navigation",
+    "Meteorology",
+    "Aviation rules",
+    "Flight hours"
+   ],
+   "keywords": [
+    "pilot",
+    "aviation",
+    "airline",
+    "flying",
+    "aeroplane"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "merchant_navy",
+   "title": "Merchant Navy Officer",
+   "domain": "Aviation & Marine",
+   "soc": "53-5021.00",
+   "code": "RCE",
+   "level": "degree",
+   "streams": [
+    "science_pcm"
+   ],
+   "nodes": [
+    "a10_sci_pcm",
+    "a12_btech"
+   ],
+   "route": "12th PCM (60%+) → IMU-CET → B.Sc Nautical Science or B.Tech Marine Engineering",
+   "salary": "₹6–15 LPA (higher at sea)",
+   "strengths": [
+    "hands_on",
+    "science",
+    "teamwork"
+   ],
+   "skills": [
+    "Navigation",
+    "Ship operations",
+    "STCW safety",
+    "Marine engineering"
+   ],
+   "keywords": [
+    "merchant navy",
+    "ship",
+    "marine",
+    "sailor",
+    "seafarer"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "cabin_crew",
+   "title": "Cabin Crew / Flight Attendant",
+   "domain": "Aviation & Marine",
+   "soc": "53-2031.00",
+   "code": "SEC",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "science_pcb",
+    "commerce",
+    "arts",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_vocational",
+    "a12_bba"
+   ],
+   "route": "12th any stream plus a cabin-crew course and airline recruitment drives",
+   "salary": "₹3–7 LPA",
+   "strengths": [
+    "communication",
+    "teamwork"
+   ],
+   "skills": [
+    "Customer service",
+    "Safety procedures",
+    "Grooming",
+    "Languages"
+   ],
+   "keywords": [
+    "cabin crew",
+    "air hostess",
+    "flight attendant",
+    "steward"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "fitness_trainer",
+   "title": "Fitness Trainer / Sports Coach",
+   "domain": "Hospitality & Services",
+   "soc": "39-9031.00",
+   "code": "SRE",
+   "level": "degree",
+   "streams": [
+    "science_pcm",
+    "science_pcb",
+    "commerce",
+    "arts",
+    "vocational",
+    "iti"
+   ],
+   "nodes": [
+    "a10_vocational",
+    "a12_arts_ba"
+   ],
+   "route": "B.P.Ed / BPES, or a certified fitness-trainer course (NSQF, Skill India)",
+   "salary": "₹2–5 LPA (more as a personal trainer)",
+   "strengths": [
+    "hands_on",
+    "leadership",
+    "teamwork"
+   ],
+   "skills": [
+    "Exercise science",
+    "Coaching",
+    "Nutrition basics",
+    "First aid"
+   ],
+   "keywords": [
+    "fitness",
+    "gym trainer",
+    "sports",
+    "coach",
+    "athlete",
+    "cricket",
+    "yoga"
+   ],
+   "resume_role": "Teacher / Trainer"
+  },
+  {
+   "id": "beautician",
+   "title": "Beauty & Makeup Artist",
+   "domain": "Hospitality & Services",
+   "soc": "39-5091.00",
+   "code": "AES",
+   "level": "skill",
+   "streams": [
+    "vocational",
+    "iti",
+    "arts",
+    "commerce"
+   ],
+   "nodes": [
+    "a10_vocational",
+    "a10_iti"
+   ],
+   "route": "NSQF beauty & wellness course (Skill India), the ITI Cosmetology trade or a cosmetology diploma",
+   "salary": "₹1.5–4 LPA (more freelance)",
+   "strengths": [
+    "creativity",
+    "hands_on",
+    "communication"
+   ],
+   "skills": [
+    "Makeup",
+    "Hair styling",
+    "Skin care",
+    "Client service"
+   ],
+   "keywords": [
+    "beautician",
+    "makeup",
+    "salon",
+    "hair stylist",
+    "cosmetology"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "customer_service",
+   "title": "Customer Service / BPO Executive",
+   "domain": "Hospitality & Services",
+   "soc": "43-4051.00",
+   "code": "CES",
+   "level": "skill",
+   "streams": [
+    "science_pcm",
+    "science_pcb",
+    "commerce",
+    "arts",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_vocational",
+    "ad_industry"
+   ],
+   "route": "12th or graduation plus good communication; NSQF retail / BFSI courses help",
+   "salary": "₹1.8–3.5 LPA",
+   "strengths": [
+    "communication",
+    "teamwork"
+   ],
+   "skills": [
+    "Communication",
+    "CRM tools",
+    "Problem solving",
+    "English"
+   ],
+   "keywords": [
+    "customer service",
+    "bpo",
+    "call centre",
+    "call center",
+    "retail"
+   ],
+   "resume_role": null
+  },
+  {
+   "id": "travel_executive",
+   "title": "Travel & Tourism Executive",
+   "domain": "Hospitality & Services",
+   "soc": "41-3041.00",
+   "code": "ECS",
+   "level": "degree",
+   "streams": [
+    "arts",
+    "commerce",
+    "vocational"
+   ],
+   "nodes": [
+    "a10_vocational",
+    "a12_bba",
+    "a12_arts_ba"
+   ],
+   "route": "BBA / BA Travel & Tourism or an NSQF tourism course",
+   "salary": "₹2–5 LPA",
+   "strengths": [
+    "communication",
+    "leadership"
+   ],
+   "skills": [
+    "Itinerary planning",
+    "Booking systems",
+    "Customer service",
+    "Geography"
+   ],
+   "keywords": [
+    "travel",
+    "tourism",
+    "tour guide",
+    "travel agent"
+   ],
+   "resume_role": null
+  }
+ ]
+}

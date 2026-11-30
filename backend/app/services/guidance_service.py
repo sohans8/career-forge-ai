@@ -1,14 +1,21 @@
-"""Onboarding quiz scoring and personalised dashboard payload."""
+"""Onboarding quiz scoring and personalised dashboard payload.
+
+Careers come from the curated Indian catalogue (india_careers.json). A career is
+only suggested when the student's stream can lead to it. Interest profiles
+(RIASEC) are taken from O*NET through each career's SOC code.
+"""
 from __future__ import annotations
 
 import json
 import re
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from backend.app.config import DATA_DIR
 from backend.app.services.resume_service import skill_bank
 from backend.app.services.roadmap_service import normalize_stream, roadmap_service
 
+CAREERS_FILE = DATA_DIR / "india_careers.json"
 ONET_FILE = DATA_DIR / "onet_skills.json"
 
 QUIZ = {
@@ -58,127 +65,357 @@ QUIZ = {
     ],
 }
 
-NEXT_ACTIONS = {
-    "after_10th": [
-        "Compare 11th-12th Science, Commerce and a 3-year Diploma on the roadmap page.",
-        "Check which polytechnics near you offer your preferred diploma branch.",
-        "Ask the AI Mentor how the Class 10 merit-based CAP admission works in your state.",
-    ],
-    "after_12th": [
-        "List the entrance exams for your stream and note their registration windows on the official portal.",
-        "Shortlist 5 colleges for your target branch using the college finder.",
-        "Start a mock-test routine for the entrance exam and track your scores weekly.",
-    ],
-    "after_diploma": [
-        "Compare Direct Second Year (DSE) engineering with SSC JE / RRB JE for your branch.",
-        "Build 2 projects from your diploma branch and add them to your resume.",
-        "Run the Resume Studio against your target role and complete the learning checklist.",
-    ],
+INTEREST_LABELS = {i["id"]: i["label"] for i in QUIZ["interests"]}
+STRENGTH_LABELS = {s["id"]: s["label"] for s in QUIZ["strengths"]}
+STREAM_LABELS = {s["id"]: s["label"] for streams in QUIZ["streams"].values() for s in streams}
+DIPLOMA_BRANCHES = {s["id"] for s in QUIZ["streams"]["after_diploma"]}
+
+# Score weights. Weights of inputs the student left empty are spread over the others.
+W_INTEREST, W_STRENGTH, W_GOAL = 0.5, 0.25, 0.25
+MIN_EVIDENCE = 0.75        # interests alone can reach at most about 67%
+SKILL_LEVEL_FACTOR = 0.85  # skill-course careers for students who already have 12th / a diploma
+MAX_PER_DOMAIN = 3
+TOP_N, MIN_SHOWN = 6, 3
+MIN_SCORE, RELATIVE_CUTOFF = 0.30, 0.6  # hide weak matches below 30% or under 60% of the best one
+
+# Stream-specific first steps; the first and last next actions come from the top careers.
+STREAM_ACTIONS = {
+    ("after_10th", "science_pcm"): "Shortlist junior colleges for 11th Science (PCM) and start JEE / MHT-CET basics in Class 11.",
+    ("after_10th", "science_pcb"): "Shortlist junior colleges for 11th Science (PCB) and start NEET foundation in Class 11.",
+    ("after_10th", "commerce"): "Pick 11th Commerce with Maths if you can; it keeps CA, economics and analytics careers open.",
+    ("after_10th", "arts"): "Choose 11th Arts subjects that fit your goal (for example Psychology, Economics or Fine Arts) and start a portfolio if you like design.",
+    ("after_10th", "diploma"): "Check which polytechnics near you offer your preferred branch and note the diploma CAP admission dates.",
+    ("after_10th", "iti"): "Find a government ITI near you and compare trades (Electrician, Fitter, COPA) on the NCVT MIS portal.",
+    ("after_10th", "vocational"): "Look up short NSQF courses in your chosen field on the Skill India Digital portal.",
+    ("after_12th", "science_pcm"): "Note the JEE Main, MHT-CET and other entrance dates for your chosen courses and start weekly mock tests.",
+    ("after_12th", "science_pcb"): "Register for NEET-UG and keep backup options such as B.Pharm, B.Sc Nursing and Biotech ready.",
+    ("after_12th", "commerce"): "Decide between CA / CS registration and a B.Com or BBA via CUET-UG, and register before the deadlines.",
+    ("after_12th", "arts"): "Check CUET-UG, CLAT and design entrance (NID, NIFT, UCEED) dates for the careers you like.",
+}
+STAGE_ACTIONS = {
+    "after_10th": "Compare the 11th-12th streams and diploma options on the Roadmap Explorer.",
+    "after_12th": "Shortlist 5 colleges for your course using the college finder.",
+    "after_diploma": "Compare Direct Second Year (DSE) with SSC JE / RRB JE for your branch on the Roadmap Explorer.",
 }
 
+# Goal text -> Resume Studio role. Checked in order, so specific patterns come first.
 ROLE_KEYWORDS = [
-    (r"full.?stack|web|frontend|front-end|backend", "Full Stack Developer"),
-    (r"\bai\b|machine learning|\bml\b|deep learning|robotic", "AI/ML Engineer"),
+    (r"full.?stack|web dev|frontend|front-end|backend|website", "Full Stack Developer"),
+    (r"\bai\b|artificial intelligence|machine learning|\bml\b|deep learning", "AI/ML Engineer"),
     (r"data scien", "Data Scientist"), (r"data analy|analytics|business analy", "Data Analyst"),
-    (r"software|developer|programmer|computer|\bit\b|cyber", "Software Developer"),
-    (r"mechanical|automobile|manufactur", "Mechanical Engineer"), (r"civil|construction|architect", "Civil Engineer"),
-    (r"electrical|power", "Electrical Engineer"), (r"electronic|embedded|telecom|iot", "Electronics Engineer"),
+    (r"\bui\b|\bux\b|graphic|designer|design|animat|illustrat", "Graphic / UI Designer"),
+    (r"journalis|writer|writing|content|author|reporter|news", "Content Writer / Journalist"),
+    (r"digital market|marketing|\bseo\b|social media|influencer", "Digital Marketing"),
+    (r"teach|professor|lecturer|tutor|trainer|coach", "Teacher / Trainer"),
+    (r"nurs|doctor|medical|health|pharma|physio|hospital", "Healthcare / Nursing"),
+    (r"\blaw\b|lawyer|advocate|legal|llb|judge", "Legal Associate"),
+    (r"\bhr\b|human resource|recruit", "HR"),
+    (r"\bsales\b|business development", "Sales"),
+    (r"software|developer|programmer|coder|coding|computer|cyber|\bit\b", "Software Developer"),
+    (r"mechanical|automobile|automotive|manufactur", "Mechanical Engineer"),
+    (r"civil|construction|architect", "Civil Engineer"),
+    (r"electrical|power", "Electrical Engineer"), (r"electronic|embedded|telecom|iot|robot", "Electronics Engineer"),
     (r"account|finance|\bca\b|bank|audit|tax", "Finance / Accounting"),
 ]
 STREAM_DEFAULT_ROLE = {"dip_cs": "Software Developer", "dip_it": "Software Developer", "dip_aiml": "AI/ML Engineer",
                        "dip_mech": "Mechanical Engineer", "dip_civil": "Civil Engineer", "dip_ece": "Electronics Engineer",
-                       "dip_elec": "Electrical Engineer", "science_pcm": "Software Developer", "commerce": "Finance / Accounting"}
+                       "dip_elec": "Electrical Engineer", "science_pcm": "Software Developer", "commerce": "Finance / Accounting",
+                       "science_pcb": "Healthcare / Nursing", "arts": "Content Writer / Journalist"}
+
+STOPWORDS = {"i", "want", "to", "be", "a", "an", "the", "and", "or", "in", "of", "for", "become", "job", "career",
+             "work", "my", "as", "good", "best", "field", "like", "get"}
+GENERIC = {"engineer", "manager", "officer", "specialist", "executive", "technician", "designer", "analyst",
+           "developer", "assistant", "professional", "expert", "worker"}
 
 
-# O*NET-SOC major groups that fit each stream: 15 computing, 17 engineering, 19 science, 29 health,
-# 13 business/finance, 11 management, 23 legal, 25 education, 27 arts/media, 49/51 installation & production.
-_TECH = ("15-", "17-")
-STREAM_SOC_FIT = {
-    "science_pcm": _TECH + ("19-",), "science_pcb": ("29-", "19-", "31-"), "commerce": ("13-", "11-", "43-"),
-    "arts": ("27-", "23-", "25-", "21-"), "diploma": _TECH + ("49-", "51-"), "iti": ("49-", "51-", "47-"),
-    "vocational": ("49-", "51-", "41-", "39-"),
-    "dip_cs": ("15-",), "dip_it": ("15-",), "dip_aiml": ("15-",), "dip_mech": ("17-", "49-", "51-"),
-    "dip_civil": ("17-", "47-"), "dip_ece": ("17-", "15-", "49-"), "dip_elec": ("17-", "49-"),
-}
+def _tokens(text: str) -> list[str]:
+    return [t for t in re.findall(r"[a-z0-9+#.]+", text.lower()) if t not in STOPWORDS and len(t) > 1]
+
+
+ACRONYMS = {"sql", "gst", "seo", "html", "css", "ui", "ux", "cad", "plc", "iot", "crm", "erp", "sap", "cpr", "oop",
+            "api", "ci/cd", "vhdl", "pcb", "hr", "ms", "b.ed", "scc"}
+
+
+SPECIAL_CASE = {"autocad": "AutoCAD", "solidworks": "SolidWorks", "javascript": "JavaScript", "typescript": "TypeScript",
+                "node.js": "Node.js", "mongodb": "MongoDB", "numpy": "NumPy", "pandas": "pandas", "matlab": "MATLAB",
+                "staad.pro": "STAAD.Pro", "pytorch": "PyTorch", "tensorflow": "TensorFlow", "scikit-learn": "scikit-learn",
+                "github": "GitHub", "linkedin": "LinkedIn", "wordpress": "WordPress", "catia": "CATIA", "ansys": "ANSYS",
+                "arduino": "Arduino", "figma": "Figma", "tally": "Tally", "power": "Power", "ms": "MS"}
+SMALL_WORDS = {"and", "of", "for", "in", "to", "&", "or"}
+
+
+def _pretty(skill: str) -> str:
+    """Display form for lowercase skill-bank entries: 'rest api' -> 'REST API', 'estimation and costing' -> 'Estimation and costing'."""
+    out = []
+    for i, w in enumerate(skill.split()):
+        low = w.lower()
+        if low in SPECIAL_CASE:
+            out.append(SPECIAL_CASE[low])
+        elif low in ACRONYMS or low in {"rest", "bi", "ml", "ai"}:
+            out.append(low.upper())
+        elif i and low in SMALL_WORDS:
+            out.append(low)
+        else:
+            out.append(w[:1].upper() + w[1:] if i == 0 else w)
+    return " ".join(out)
+
+
+def _vector_from_code(code: str) -> dict[str, float]:
+    base = {k: 0.25 for k in "RIASEC"}
+    for letter, value in zip(code, (0.9, 0.7, 0.55)):
+        base[letter] = value
+    return base
 
 
 class GuidanceService:
-    def __init__(self, path: Path = ONET_FILE):
-        self.path = path
-        self._mtime = 0.0
+    def __init__(self, path: Path = CAREERS_FILE, onet_path: Path = ONET_FILE):
+        self.path, self.onet_path = path, onet_path
+        self._stamp: tuple[float, float] = (0.0, 0.0)
         self._careers: list[dict] = []
 
     def careers(self) -> list[dict]:
-        mtime = self.path.stat().st_mtime if self.path.exists() else 0.0
-        if mtime != self._mtime:
-            self._careers = json.loads(self.path.read_text(encoding="utf-8")).get("careers", []) if self.path.exists() else []
-            self._mtime = mtime
+        """Curated careers enriched with O*NET interest vectors (values between 0 and 1)."""
+        stamp = tuple(p.stat().st_mtime if p.exists() else 0.0 for p in (self.path, self.onet_path))
+        if stamp != self._stamp:
+            raw = json.loads(self.path.read_text(encoding="utf-8")).get("careers", []) if self.path.exists() else []
+            onet = {}
+            if self.onet_path.exists():
+                onet = {c["soc"]: c for c in json.loads(self.onet_path.read_text(encoding="utf-8")).get("careers", [])}
+            careers = []
+            for c in raw:
+                o = onet.get(c.get("soc") or "")
+                vec = {k: min(max(float(v), 0.0), 1.0) for k, v in (o["riasec"] if o else _vector_from_code(c["code"])).items()}
+                top2 = "".join(k for k, _ in sorted(vec.items(), key=lambda kv: -kv[1])[:2])
+                careers.append({**c, "riasec": vec, "top2": top2,
+                                "hot_technologies": (o or {}).get("hot_technologies", [])[:4]})
+            self._careers = careers
+            self._stamp = stamp
         return self._careers
 
     @staticmethod
     def quiz() -> dict:
         return QUIZ
 
-    def map_role(self, goal: str, stream: str | None, career_titles: list[str]) -> str | None:
-        hay = f"{goal} {' '.join(career_titles[:2])}".lower()
-        for pat, role in ROLE_KEYWORDS:
-            if re.search(pat, hay):
-                return role if skill_bank.resolve_role(role) else None
-        return STREAM_DEFAULT_ROLE.get(stream or "")
+    # ---------------------------------------------------------------- scoring
+    @staticmethod
+    def eligible(career: dict, stream_key: str | None) -> bool:
+        if not stream_key:
+            return True
+        if stream_key == "diploma":  # Class 10 student choosing "a diploma" in general
+            return any(s in DIPLOMA_BRANCHES for s in career["streams"])
+        return stream_key in career["streams"]
 
+    @staticmethod
+    def interest_fit(career: dict, letters: list[str]) -> float:
+        if not letters:
+            return 0.0
+        weights = dict(zip(letters, (1.0, 0.8, 0.6)))
+        mean = sum(career["riasec"].get(l, 0) * w for l, w in weights.items()) / sum(weights.values())
+        overlap = len(set(career["top2"]) & set(letters)) / min(2, len(letters))
+        return 0.6 * mean + 0.4 * overlap
+
+    @staticmethod
+    def goal_fit(career: dict, goal: str) -> float:
+        goal_l = goal.lower().strip()
+        if not goal_l:
+            return 0.0
+        phrases = [career["title"].lower()] + [k.lower() for k in career["keywords"]]
+        # Whole-word match of the title or a specific keyword ("ca", "full stack"); generic words like
+        # "developer" or "engineer" alone are not enough to call it the student's goal.
+        if any(re.search(r"(?<![a-z])" + re.escape(p) + r"(?![a-z])", goal_l)
+               for p in phrases if len(p) >= 2 and p not in GENERIC):
+            return 1.0
+        career_tokens = set(_tokens(" ".join(phrases)))
+        hits = [t for t in _tokens(goal_l) if t in career_tokens]
+        if any(t not in GENERIC for t in hits):
+            return 0.7
+        return 0.35 if hits else 0.0
+
+    def _why(self, career: dict, letters: list[str], strengths: list[str], goal_score: float, stream_key: str | None) -> str:
+        parts = []
+        liked = [INTEREST_LABELS[l] for l in letters if l in career["top2"]]
+        if liked:
+            parts.append(f"Fits your {' and '.join(liked)} interest{'s' if len(liked) > 1 else ''}")
+        used = [STRENGTH_LABELS[s] for s in strengths if s in career["strengths"]]
+        if used:
+            parts.append(f"uses your {', '.join(used[:2])} strength{'s' if len(used) > 1 else ''}")
+        if goal_score >= 0.7:
+            parts.append("matches your goal")
+        if stream_key and stream_key in STREAM_LABELS:
+            parts.append(f"open to {STREAM_LABELS[stream_key]} students")
+        text = ", ".join(parts) if parts else "A route open to your stream"
+        return text[0].upper() + text[1:] + "."
+
+    def rank(self, stage: str, stream_key: str | None, letters: list[str], strengths: list[str],
+             goal: str) -> list[tuple[float, dict, float]]:
+        weights = {"i": W_INTEREST if letters else 0.0, "s": W_STRENGTH if strengths else 0.0, "g": W_GOAL if goal.strip() else 0.0}
+        # With very little input, do not claim a perfect match: divide by at least 0.75.
+        total = max(sum(weights.values()), MIN_EVIDENCE) if any(weights.values()) else 0.0
+        scored = []
+        for order, c in enumerate(self.careers()):
+            if not self.eligible(c, stream_key):
+                continue
+            i_fit = self.interest_fit(c, letters)
+            s_fit = len(set(strengths) & set(c["strengths"])) / len(strengths) if strengths else 0.0
+            g_fit = self.goal_fit(c, goal)
+            score = (weights["i"] * i_fit + weights["s"] * s_fit + weights["g"] * g_fit) / total if total else 0.5
+            if stage in ("after_12th", "after_diploma") and c.get("level") == "skill" and g_fit < 0.7:
+                score *= SKILL_LEVEL_FACTOR  # short courses rank lower once a student has 12th / a diploma
+            scored.append((round(min(max(score, 0.0), 1.0), 4), i_fit, g_fit, -order, c))
+        # A career the student named as their goal always comes first; then by score.
+        scored.sort(key=lambda x: (x[2] >= 1.0, x[0], x[1], x[3]), reverse=True)
+        return [(s, c, g) for s, _, g, _, c in scored]
+
+    @staticmethod
+    def diversify(ranked: list[tuple[float, dict, float]], n: int = TOP_N) -> list[tuple[float, dict, float]]:
+        """Best matches, without weak ones, and without one field taking every slot."""
+        if not ranked:
+            return []
+        # 1. Drop weak matches rather than padding the list, but always keep a few options.
+        cutoff = max(MIN_SCORE, RELATIVE_CUTOFF * max(x[0] for x in ranked))
+        pool = [x for x in ranked if x[0] >= cutoff or x[2] >= 0.7]
+        if len(pool) < MIN_SHOWN:
+            pool = ranked[:MIN_SHOWN]
+        # 2. At most MAX_PER_DOMAIN per field first (goal matches always stay), then fill with the rest.
+        picked, per_domain, rest = [], Counter(), []
+        for item in pool:
+            _, c, g = item
+            if len(picked) < n and (g >= 0.7 or per_domain[c["domain"]] < MAX_PER_DOMAIN):
+                picked.append(item)
+                per_domain[c["domain"]] += 1
+            else:
+                rest.append(item)
+        picked += rest[: max(0, n - len(picked))]
+        picked.sort(key=lambda x: (x[2] >= 1.0, x[0]), reverse=True)
+        return picked[:n]
+
+    # ---------------------------------------------------------------- roadmap
+    @staticmethod
+    def _path(stage: str, stream_key: str | None, ranked: list[tuple[float, dict, float]]) -> list[dict]:
+        graph = roadmap_service.graph(stage, stream_key)
+        stage_nodes = [n for n in graph["nodes"] if n["kind"] != "root" and not n.get("external")]
+        order = {n["id"]: i for i, n in enumerate(stage_nodes)}
+
+        def fit(nid: str) -> int:
+            """How directly a step serves this stream: its position in the step's stream tags (0 = primary)."""
+            node = roadmap_service.get_node(nid)
+            tags = node["streams"] if node else []
+            return tags.index(stream_key) if stream_key in tags else len(tags) + 1
+
+        # Each shown career backs, per stage, the step that best fits the student's stream (full weight)
+        # and its other steps lightly. The goal career's own steps come first, in its listed order.
+        support: dict[str, float] = defaultdict(float)
+        primary: set[str] = set()  # steps that are some shown career's main route for this stream
+        goal_rank: dict[str, int] = {}
+        for s, c, g in ranked:
+            by_stage: dict[str, list[str]] = defaultdict(list)
+            for nid in c["nodes"]:
+                node = roadmap_service.get_node(nid)
+                if node:
+                    by_stage[node["stage"]].append(nid)
+            for ids in by_stage.values():
+                best = min(ids, key=lambda nid: (fit(nid), ids.index(nid)))
+                primary.add(best)
+                for nid in ids:
+                    support[nid] += s * (1.0 if nid == best else 0.25)
+            if g >= 1.0:
+                for i, nid in enumerate(c["nodes"]):
+                    goal_rank.setdefault(nid, i)
+
+        def key(n: dict) -> tuple:
+            return (goal_rank.get(n["id"], 99), -support[n["id"]], order.get(n["id"], 99))
+
+        backed = lambda n: n["id"] in primary or n["id"] in goal_rank  # noqa: E731
+        # Padding prefers steps whose primary stream is the student's (e.g. Law for Arts, not B.Com).
+        pad = sorted(stage_nodes, key=lambda n: (fit(n["id"]), -support[n["id"]], order[n["id"]]))
+        ranked_nodes = sorted(stage_nodes, key=key)
+        if stage == "after_10th" and ranked_nodes:
+            first = ranked_nodes[0]
+            nxt = [n for n in (roadmap_service.get_node(i) for i in first["next_nodes"]) if n]
+            chosen = [first] + sorted([n for n in nxt if backed(n)], key=key)[:2]
+            if len(chosen) < 3:  # pad with the next best Class 10 options
+                chosen += [n for n in ranked_nodes[1:] if n not in chosen][: 3 - len(chosen)]
+        else:
+            chosen = [n for n in ranked_nodes if backed(n)][:3]
+            chosen += [n for n in pad if n not in chosen][: 3 - len(chosen)]
+        return [{"id": n["id"], "title": n["title"], "duration": n["duration"], "entrance_exams": n["entrance_exams"][:4]}
+                for n in chosen]
+
+    # ------------------------------------------------------------------- role
+    @staticmethod
+    def map_role(goal: str, stream: str | None, top_careers: list[dict]) -> str | None:
+        """Goal text first; then the diploma branch; then the top three careers; then the stream."""
+        goal_l = goal.lower()
+        for pat, role in ROLE_KEYWORDS:
+            if re.search(pat, goal_l):
+                resolved = skill_bank.resolve_role(role)
+                if resolved:
+                    return resolved
+        default = STREAM_DEFAULT_ROLE.get(stream or "")
+        if stream in DIPLOMA_BRANCHES and default:
+            return skill_bank.resolve_role(default)
+        for c in top_careers[:3]:
+            if c.get("resume_role"):
+                resolved = skill_bank.resolve_role(c["resume_role"])
+                if resolved:
+                    return resolved
+        return skill_bank.resolve_role(default) if default else None
+
+    @staticmethod
+    def skills_to_build(top_careers: list[dict], role_skills: list[str], limit: int = 8) -> list[str]:
+        """Top career's skills, then the resume role's, then the next careers'; no near-duplicates."""
+        build: list[str] = []
+        candidates = [*(top_careers[0]["skills"][:3] if top_careers else []), *(_pretty(s) for s in role_skills),
+                      *(sk for c in top_careers[1:3] for sk in c["skills"][:2])]
+        for s in candidates:
+            low = s.lower()
+            if any(low in b.lower() or b.lower() in low for b in build):
+                continue
+            build.append(s)
+        return build[:limit]
+
+    # -------------------------------------------------------------- dashboard
     def recommend(self, stage: str, stream: str | None, interests: list[str], strengths: list[str], goal: str = "",
                   name: str = "") -> dict:
         stream_key = normalize_stream(stream)
-        letters = [i.upper() for i in interests if i.upper() in "RIASEC"][:3]
-        weights = {l: w for l, w in zip(letters, (1.0, 0.8, 0.6))}
-        strength_defs = {s["id"]: s for s in QUIZ["strengths"]}
-        wanted_skills = {sk.lower() for sid in strengths if sid in strength_defs for sk in strength_defs[sid]["onet"]}
-        goal_tokens = {t for t in re.findall(r"[a-z]{3,}", goal.lower())}
+        letters = list(dict.fromkeys(i.upper() for i in interests if i and i.upper() in "RIASEC"))[:3]
+        strengths = [s for s in dict.fromkeys(strengths) if s in STRENGTH_LABELS]
+        goal = goal or ""
 
-        fit_prefixes = STREAM_SOC_FIT.get(stream_key or "", ("__none__",))
-        scored = []
-        for c in self.careers():
-            r = c["riasec"]
-            riasec = sum(r.get(l, 0) * w for l, w in weights.items()) / (sum(weights.values()) or 1) if weights else 0.5
-            have = {s.lower() for s in c["skills"]}
-            strength = len(wanted_skills & have) / len(wanted_skills) if wanted_skills else 0
-            title_l = c["title"].lower()
-            goal_hit = 1.0 if goal_tokens and any(t in title_l for t in goal_tokens) else 0.0
-            fit = 1.0 if c["soc"].startswith(fit_prefixes) else 0.0
-            riasec = min(max(riasec, 0.0), 1.0)
-            scored.append((0.45 * riasec + 0.2 * strength + 0.2 * goal_hit + 0.15 * fit, c, riasec, strength))
-        scored.sort(key=lambda x: -x[0])
-        top = scored[:6]
+        ranked = self.rank(stage, stream_key, letters, strengths, goal)
+        top = self.diversify(ranked)
+        top_careers = [c for _, c, _ in top]
 
-        gap_counter: dict[str, int] = {}
-        for _, c, _, _ in top[:5]:
-            for sk in c["skills"] + c["hot_technologies"][:3]:
-                if sk.lower() not in wanted_skills:
-                    gap_counter[sk] = gap_counter.get(sk, 0) + 1
-        gaps = [k for k, _ in sorted(gap_counter.items(), key=lambda kv: -kv[1])][:6]
-
-        titles = [c["title"] for _, c, _, _ in top]
-        role = self.map_role(goal, stream_key, titles)
+        role = self.map_role(goal, stream_key, top_careers)
         role_skills = [s for s, _ in skill_bank.skills_for(role, 8)] if role else []
+        build = self.skills_to_build(top_careers, role_skills)
 
-        graph = roadmap_service.graph(stage, stream_key) if stage in ("after_10th", "after_12th", "after_diploma") else {"nodes": []}
-        candidates = [n for n in graph["nodes"] if n["kind"] != "root" and not n.get("external")]
-        if goal_tokens:
-            def goal_hits(n: dict) -> int:
-                text = (n["title"] + " " + " ".join(n["top_branches_or_roles"])).lower()
-                hits = sum(1 for t in goal_tokens if t in text)
-                return hits if hits >= 2 else 0  # one shared word is too weak to reorder the path
+        path = self._path(stage, stream_key, top) if stage in ("after_10th", "after_12th", "after_diploma") else []
 
-            candidates.sort(key=lambda n: -goal_hits(n))  # stable: ties keep graph order
-        path = [{"id": n["id"], "title": n["title"], "duration": n["duration"], "entrance_exams": n["entrance_exams"][:4]} for n in candidates[:3]]
+        actions = []
+        if top_careers:
+            first = top_careers[0]
+            actions.append(f"Your route to {first['title']}: {first['route'].rstrip('.')}.")
+        actions.append(STREAM_ACTIONS.get((stage, stream_key or ""), STAGE_ACTIONS.get(stage, "")))
+        if role:
+            actions.append(f"Upload your resume in Resume Studio for the {role} role and complete the learning checklist.")
+        elif len(top_careers) >= 2:
+            actions.append(f"Ask the AI Mentor to compare {top_careers[0]['title']} and {top_careers[1]['title']} for your profile.")
 
         return {
-            "profile": {"name": name, "stage": stage, "stream": stream_key, "interests": letters, "strengths": strengths, "career_goal": goal},
-            "recommended_roadmap": {"stage": stage, "stream": stream_key, "primary_node": path[0]["id"] if path else None, "paths": path},
-            "top_careers": [{"title": c["title"], "soc": c["soc"], "riasec_code": c["code"], "match": round(s * 100),
-                             "skills": c["skills"][:5], "hot_technologies": c["hot_technologies"][:4]} for s, c, _, _ in top],
-            "skill_gap_summary": {"target_resume_role": role, "skills_to_build": (role_skills + gaps)[:8], "role_skills": role_skills},
-            "next_actions": NEXT_ACTIONS.get(stage, []),
+            "profile": {"name": name, "stage": stage, "stream": stream_key, "interests": letters, "strengths": strengths,
+                        "career_goal": goal},
+            "recommended_roadmap": {"stage": stage, "stream": stream_key, "primary_node": path[0]["id"] if path else None,
+                                    "paths": path},
+            "top_careers": [{
+                "id": c["id"], "title": c["title"], "soc": c.get("soc") or c["id"], "riasec_code": c["code"],
+                "domain": c["domain"], "match": round(s * 100), "is_goal": g >= 1.0,
+                "why": self._why(c, letters, strengths, g, stream_key),
+                "route": c["route"], "salary": c["salary"], "skills": c["skills"][:5],
+                "hot_technologies": c["hot_technologies"],
+            } for s, c, g in top],
+            "skill_gap_summary": {"target_resume_role": role, "skills_to_build": build[:8], "role_skills": role_skills},
+            "next_actions": [a for a in actions if a],
             "suggested_resume_role": role,
         }
 

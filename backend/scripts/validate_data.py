@@ -34,6 +34,41 @@ def validate_roadmap(doc: dict) -> list[str]:
     return errors
 
 
+CAREER_FIELDS = {"id", "title", "domain", "code", "level", "streams", "nodes", "route", "salary", "strengths", "skills",
+                 "keywords", "resume_role"}
+QUIZ_STREAMS = {"science_pcm", "science_pcb", "commerce", "arts", "iti", "vocational",
+                "dip_cs", "dip_it", "dip_aiml", "dip_mech", "dip_civil", "dip_ece", "dip_elec"}
+QUIZ_STRENGTHS = {"maths", "programming", "problem_solving", "communication", "creativity", "leadership", "science",
+                  "design", "hands_on", "numbers", "teamwork"}
+
+
+def validate_careers(doc: dict, node_ids: set[str], roles: set[str]) -> list[str]:
+    """Every career needs its fields, known streams and strengths, existing roadmap steps and a real resume role."""
+    errors = []
+    careers = doc.get("careers", [])
+    if not careers:
+        return ["no careers"]
+    ids = [c.get("id") for c in careers]
+    errors += [f"duplicate id {i}" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    for c in careers:
+        cid = c.get("id", "?")
+        missing = CAREER_FIELDS - c.keys()
+        if missing:
+            errors.append(f"{cid}: missing {sorted(missing)}")
+            continue
+        if len(c["code"]) != 3 or not set(c["code"]) <= set("RIASEC"):
+            errors.append(f"{cid}: bad RIASEC code {c['code']}")
+        errors += [f"{cid}: unknown stream {s}" for s in c["streams"] if s not in QUIZ_STREAMS]
+        errors += [f"{cid}: unknown strength {s}" for s in c["strengths"] if s not in QUIZ_STRENGTHS]
+        if node_ids:
+            errors += [f"{cid}: roadmap step {n} does not exist" for n in c["nodes"] if n not in node_ids]
+        if c["resume_role"] and roles and c["resume_role"] not in roles:
+            errors.append(f"{cid}: resume role '{c['resume_role']}' not in job_skills_ats.csv")
+        if not c["streams"] or not c["nodes"]:
+            errors.append(f"{cid}: needs at least one stream and one roadmap step")
+    return errors[:30]
+
+
 def main() -> int:
     problems: list[str] = []
     rm = DATA / "roadmaps_india.json"
@@ -59,6 +94,7 @@ def main() -> int:
             problems.append("onet_skills.json: empty or malformed")
 
     sk = DATA / "job_skills_ats.csv"
+    roles: set[str] = set()
     if not sk.exists():
         problems.append("job_skills_ats.csv missing")
     else:
@@ -66,6 +102,16 @@ def main() -> int:
             rows = list(csv.DictReader(fh))
         if not rows or set(rows[0]) != {"role", "skill", "weight", "source"}:
             problems.append("job_skills_ats.csv: empty or wrong header")
+        roles = {r["role"] for r in rows}
+
+    ic = DATA / "india_careers.json"
+    if not ic.exists():
+        problems.append("india_careers.json missing")
+    else:
+        node_ids = set()
+        if rm.exists():
+            node_ids = {n["id"] for n in json.loads(rm.read_text(encoding="utf-8"))["nodes"]}
+        problems += [f"india_careers.json: {p}" for p in validate_careers(json.loads(ic.read_text(encoding="utf-8")), node_ids, roles)]
 
     if problems:
         print("VALIDATION FAILED")

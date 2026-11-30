@@ -119,66 +119,66 @@ Finance,microsoft office suite,0.047,kaggle:job-skill-set (local)
 Finance,microsoft powerpoint,0.047,kaggle:job-skill-set (local)
 Finance,relationship management,0.047,kaggle:job-skill-set (local)
 Finance,cost accounting,0.047,kaggle:job-skill-set (local)
-Hr,communication,0.941,kaggle:job-skill-set (local)
-Hr,problem solving,0.777,kaggle:job-skill-set (local)
-Hr,employee relations,0.464,kaggle:job-skill-set (local)
-Hr,adaptability,0.464,kaggle:job-skill-set (local)
-Hr,teamwork,0.459,kaggle:job-skill-set (local)
-Hr,interpersonal skills,0.45,kaggle:job-skill-set (local)
-Hr,attention to detail,0.368,kaggle:job-skill-set (local)
-Hr,performance management,0.359,kaggle:job-skill-set (local)
-Hr,data analysis,0.345,kaggle:job-skill-set (local)
-Hr,leadership,0.327,kaggle:job-skill-set (local)
-Hr,collaboration,0.314,kaggle:job-skill-set (local)
-Hr,organizational skills,0.286,kaggle:job-skill-set (local)
-Hr,time management,0.264,kaggle:job-skill-set (local)
-Hr,confidentiality,0.241,kaggle:job-skill-set (local)
-Hr,relationship building,0.232,kaggle:job-skill-set (local)
-Hr,recruitment,0.223,kaggle:job-skill-set (local)
-Hr,benefits administration,0.205,kaggle:job-skill-set (local)
-Hr,conflict resolution,0.195,kaggle:job-skill-set (local)
-Hr,onboarding,0.191,kaggle:job-skill-set (local)
-Hr,compliance,0.191,kaggle:job-skill-set (local)
-Hr,project management,0.164,kaggle:job-skill-set (local)
-Hr,customer service,0.159,kaggle:job-skill-set (local)
-Hr,hris,0.159,kaggle:job-skill-set (local)
-Hr,change management,0.155,kaggle:job-skill-set (local)
-Hr,talent acquisition,0.15,kaggle:job-skill-set (local)
-Hr,microsoft office,0.145,kaggle:job-skill-set (local)
-Hr,human resources management,0.145,kaggle:job-skill-set (local)
-Hr,microsoft office suite,0.145,kaggle:job-skill-set (local)
-Hr,training and development,0.141,kaggle:job-skill-set (local)
-Hr,recruiting,0.136,kaggle:job-skill-set (local)
-Hr,coaching,0.136,kaggle:job-skill-set (local)
-Hr,analytical skills,0.105,kaggle:job-skill-set (local)
-Hr,strategic thinking,0.105,kaggle:job-skill-set (local)
-Hr,flexibility,0.105,kaggle:job-skill-set (local)
-Hr,integrity,0.1,kaggle:job-skill-set (local)
-Hr,hr management,0.095,kaggle:job-skill-set (local)
-Hr,employment law,0.095,kaggle:job-skill-set (local)
-Hr,policy development,0.091,kaggle:job-skill-set (local)
-Hr,talent management,0.086,kaggle:job-skill-set (local)
-Hr,hris systems,0.086,kaggle:job-skill-set (local)
-Hr,creativity,0.082,kaggle:job-skill-set (local)
-Hr,professionalism,0.082,kaggle:job-skill-set (local)
-Hr,initiative,0.082,kaggle:job-skill-set (local)
-Hr,multi-tasking,0.077,kaggle:job-skill-set (local)
-Hr,empathy,0.077,kaggle:job-skill-set (local)
-Hr,payroll processing,0.073,kaggle:job-skill-set (local)
-Hr,organizational development,0.073,kaggle:job-skill-set (local)
-Hr,payroll administration,0.073,kaggle:job-skill-set (local)
-Hr,payroll management,0.068,kaggle:job-skill-set (local)
-Hr,human resources,0.068,kaggle:job-skill-set (local)
-Hr,negotiation,0.068,kaggle:job-skill-set (local)
-Hr,problem-solving,0.068,kaggle:job-skill-set (local)
-Hr,employee engagement,0.064,kaggle:job-skill-set (local)
-Hr,microsoft excel,0.064,kaggle:job-skill-set (local)
-Hr,compensation management,0.064,kaggle:job-skill-set (local)
-Hr,critical thinking,0.059,kaggle:job-skill-set (local)
-Hr,cultural awareness,0.059,kaggle:job-skill-set (local)
-Hr,strategic planning,0.059,kaggle:job-skill-set (local)
-Hr,background checks,0.055,kaggle:job-skill-set (local)
-Hr,workforce planning,0.055,kaggle:job-skill-set (local)
+HR,communication,0.941,kaggle:job-skill-set (local)
+HR,problem solving,0.777,kaggle:job-skill-set (local)
+HR,employee relations,0.464,kaggle:job-skill-set (local)
+HR,adaptability,0.464,kaggle:job-skill-set (local)
+HR,teamwork,0.459,kaggle:job-skill-set (local)
+HR,interpersonal skills,0.45,kaggle:job-skill-set (local)
+HR,attention to detail,0.368,kaggle:job-skill-set (local)
+HR,performance management,0.359,kaggle:job-skill-set (local)
+HR,data analysis,0.345,kaggle:job-skill-set (local)
+HR,leadership,0.327,kaggle:job-skill-set (local)
+HR,collaboration,0.314,kaggle:job-skill-set (local)
+HR,organizational skills,0.286,kaggle:job-skill-set (local)
+HR,time management,0.264,kaggle:job-skill-set (local)
+HR,confidentiality,0.241,kaggle:job-skill-set (local)
+HR,relationship building,0.232,kaggle:job-skill-set (local)
+HR,recruitment,0.223,kaggle:job-skill-set (local)
+HR,benefits administration,0.205,kaggle:job-skill-set (local)
+HR,conflict resolution,0.195,kaggle:job-skill-set (local)
+HR,onboarding,0.191,kaggle:job-skill-set (local)
+HR,compliance,0.191,kaggle:job-skill-set (local)
+HR,project management,0.164,kaggle:job-skill-set (local)
+HR,customer service,0.159,kaggle:job-skill-set (local)
+HR,hris,0.159,kaggle:job-skill-set (local)
+HR,change management,0.155,kaggle:job-skill-set (local)
+HR,talent acquisition,0.15,kaggle:job-skill-set (local)
+HR,microsoft office,0.145,kaggle:job-skill-set (local)
+HR,human resources management,0.145,kaggle:job-skill-set (local)
+HR,microsoft office suite,0.145,kaggle:job-skill-set (local)
+HR,training and development,0.141,kaggle:job-skill-set (local)
+HR,recruiting,0.136,kaggle:job-skill-set (local)
+HR,coaching,0.136,kaggle:job-skill-set (local)
+HR,analytical skills,0.105,kaggle:job-skill-set (local)
+HR,strategic thinking,0.105,kaggle:job-skill-set (local)
+HR,flexibility,0.105,kaggle:job-skill-set (local)
+HR,integrity,0.1,kaggle:job-skill-set (local)
+HR,hr management,0.095,kaggle:job-skill-set (local)
+HR,employment law,0.095,kaggle:job-skill-set (local)
+HR,policy development,0.091,kaggle:job-skill-set (local)
+HR,talent management,0.086,kaggle:job-skill-set (local)
+HR,hris systems,0.086,kaggle:job-skill-set (local)
+HR,creativity,0.082,kaggle:job-skill-set (local)
+HR,professionalism,0.082,kaggle:job-skill-set (local)
+HR,initiative,0.082,kaggle:job-skill-set (local)
+HR,multi-tasking,0.077,kaggle:job-skill-set (local)
+HR,empathy,0.077,kaggle:job-skill-set (local)
+HR,payroll processing,0.073,kaggle:job-skill-set (local)
+HR,organizational development,0.073,kaggle:job-skill-set (local)
+HR,payroll administration,0.073,kaggle:job-skill-set (local)
+HR,payroll management,0.068,kaggle:job-skill-set (local)
+HR,human resources,0.068,kaggle:job-skill-set (local)
+HR,negotiation,0.068,kaggle:job-skill-set (local)
+HR,problem-solving,0.068,kaggle:job-skill-set (local)
+HR,employee engagement,0.064,kaggle:job-skill-set (local)
+HR,microsoft excel,0.064,kaggle:job-skill-set (local)
+HR,compensation management,0.064,kaggle:job-skill-set (local)
+HR,critical thinking,0.059,kaggle:job-skill-set (local)
+HR,cultural awareness,0.059,kaggle:job-skill-set (local)
+HR,strategic planning,0.059,kaggle:job-skill-set (local)
+HR,background checks,0.055,kaggle:job-skill-set (local)
+HR,workforce planning,0.055,kaggle:job-skill-set (local)
 Information Technology,communication,0.912,kaggle:job-skill-set (local)
 Information Technology,problem solving,0.796,kaggle:job-skill-set (local)
 Information Technology,adaptability,0.467,kaggle:job-skill-set (local)
@@ -428,3 +428,73 @@ Diploma Engineer (Fresher),basic programming,0.6,curated
 Diploma Engineer (Fresher),teamwork,0.6,curated
 Diploma Engineer (Fresher),project work,0.6,curated
 Diploma Engineer (Fresher),internship,0.6,curated
+Graphic / UI Designer,adobe photoshop,1.0,curated
+Graphic / UI Designer,adobe illustrator,1.0,curated
+Graphic / UI Designer,figma,1.0,curated
+Graphic / UI Designer,typography,1.0,curated
+Graphic / UI Designer,color theory,1.0,curated
+Graphic / UI Designer,portfolio,1.0,curated
+Graphic / UI Designer,ui design,1.0,curated
+Graphic / UI Designer,ux research,0.6,curated
+Graphic / UI Designer,wireframing,0.6,curated
+Graphic / UI Designer,canva,0.6,curated
+Graphic / UI Designer,branding,0.6,curated
+Graphic / UI Designer,motion graphics,0.6,curated
+Graphic / UI Designer,prototyping,0.6,curated
+Content Writer / Journalist,writing,1.0,curated
+Content Writer / Journalist,editing,1.0,curated
+Content Writer / Journalist,research,1.0,curated
+Content Writer / Journalist,seo,1.0,curated
+Content Writer / Journalist,storytelling,1.0,curated
+Content Writer / Journalist,proofreading,1.0,curated
+Content Writer / Journalist,wordpress,0.6,curated
+Content Writer / Journalist,social media,0.6,curated
+Content Writer / Journalist,copywriting,0.6,curated
+Content Writer / Journalist,interviewing,0.6,curated
+Content Writer / Journalist,fact-checking,0.6,curated
+Content Writer / Journalist,google docs,0.6,curated
+Digital Marketing,seo,1.0,curated
+Digital Marketing,google analytics,1.0,curated
+Digital Marketing,social media marketing,1.0,curated
+Digital Marketing,content marketing,1.0,curated
+Digital Marketing,google ads,1.0,curated
+Digital Marketing,email marketing,1.0,curated
+Digital Marketing,canva,0.6,curated
+Digital Marketing,copywriting,0.6,curated
+Digital Marketing,meta ads,0.6,curated
+Digital Marketing,excel,0.6,curated
+Digital Marketing,market research,0.6,curated
+Digital Marketing,wordpress,0.6,curated
+Teacher / Trainer,lesson planning,1.0,curated
+Teacher / Trainer,classroom management,1.0,curated
+Teacher / Trainer,communication,1.0,curated
+Teacher / Trainer,subject knowledge,1.0,curated
+Teacher / Trainer,assessment,1.0,curated
+Teacher / Trainer,ms office,0.6,curated
+Teacher / Trainer,online teaching,0.6,curated
+Teacher / Trainer,curriculum design,0.6,curated
+Teacher / Trainer,mentoring,0.6,curated
+Teacher / Trainer,presentation,0.6,curated
+Healthcare / Nursing,patient care,1.0,curated
+Healthcare / Nursing,first aid,1.0,curated
+Healthcare / Nursing,medical terminology,1.0,curated
+Healthcare / Nursing,vital signs,1.0,curated
+Healthcare / Nursing,infection control,1.0,curated
+Healthcare / Nursing,communication,1.0,curated
+Healthcare / Nursing,electronic medical records,0.6,curated
+Healthcare / Nursing,pharmacology,0.6,curated
+Healthcare / Nursing,cpr,0.6,curated
+Healthcare / Nursing,teamwork,0.6,curated
+Healthcare / Nursing,hospital procedures,0.6,curated
+Legal Associate,legal research,1.0,curated
+Legal Associate,drafting,1.0,curated
+Legal Associate,contract law,1.0,curated
+Legal Associate,case analysis,1.0,curated
+Legal Associate,communication,1.0,curated
+Legal Associate,ms word,1.0,curated
+Legal Associate,litigation,0.6,curated
+Legal Associate,compliance,0.6,curated
+Legal Associate,negotiation,0.6,curated
+Legal Associate,manupatra,0.6,curated
+Legal Associate,scc online,0.6,curated
+Legal Associate,corporate law,0.6,curated
