@@ -1,16 +1,20 @@
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { sendMentorMessage } from '../services/api';
 import { useProfile } from './ProfileContext';
+import { useLang } from '../i18n/LanguageContext';
 
 const Ctx = createContext(null);
 
+// The welcome text is shown in the current language by MentorChat (see `welcome: true`).
 const WELCOME = {
   role: 'assistant',
+  welcome: true,
   content: "Hi! I'm your Career Forge AI Mentor. Ask me about diplomas, DSE, entrance exams, colleges or your career path.",
 };
 
 export function MentorProvider({ children }) {
   const { name, profile } = useProfile();
+  const { lang, t } = useLang();
   const [messages, setMessages] = useState([WELCOME]);
   const [loading, setLoading] = useState(false);
   const [widgetOpen, setWidgetOpen] = useState(false);
@@ -33,6 +37,7 @@ export function MentorProvider({ children }) {
           message,
           history,
           node_id: nodeId,
+          lang,
           profile: {
             stage: profile?.stage || null,
             stream: profile?.stream || null,
@@ -51,15 +56,15 @@ export function MentorProvider({ children }) {
         setLoading(false);
       }
     },
-    [messages, profile, name]
+    [messages, profile, name, lang]
   );
 
   /** Open the floating widget with a question prepared for a roadmap node. */
   const askAboutNode = useCallback((node) => {
-    setDraft(`Tell me about "${node.title}": eligibility, exams, colleges and whether it suits my profile.`);
+    setDraft(t('mentor.askNode', { title: node.title }));
     pendingNode.current = node.id;
     setWidgetOpen(true);
-  }, []);
+  }, [t]);
 
   const value = useMemo(
     () => ({ messages, loading, send, widgetOpen, setWidgetOpen, draft, setDraft, askAboutNode, clear: () => setMessages([WELCOME]) }),

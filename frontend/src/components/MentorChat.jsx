@@ -3,6 +3,13 @@ import { Bot, Loader2, Send, Trash2, User } from 'lucide-react';
 import { getMentorPrompts } from '../services/api';
 import { useMentor } from '../context/MentorContext';
 import { useProfile } from '../context/ProfileContext';
+import { useLang } from '../i18n/LanguageContext';
+
+const FALLBACK_PROMPTS_HI = {
+  after_10th: ['डिप्लोमा CS और 11वीं Science की तुलना करें', 'पॉलिटेक्निक डिप्लोमा के बाद क्या कर सकते हैं?'],
+  after_12th: ['JEE Main या MHT-CET: किस पर ध्यान दूँ?', '12वीं Commerce के बाद क्या विकल्प हैं?'],
+  after_diploma: ['DSE एडमिशन कैसे होता है?', 'SSC JE या RRB JE: मेरे लिए कौन बेहतर है?'],
+};
 
 const FALLBACK_PROMPTS = {
   after_10th: ['Compare Diploma CS vs 11th Science', 'What can I do after a polytechnic diploma?'],
@@ -34,13 +41,17 @@ function RichText({ text }) {
 export default function MentorChat({ compact = false }) {
   const { messages, loading, send, draft, setDraft, clear } = useMentor();
   const { profile } = useProfile();
+  const { lang, t } = useLang();
   const [prompts, setPrompts] = useState([]);
   const endRef = useRef(null);
   const stage = profile?.stage || 'after_10th';
 
   useEffect(() => {
-    getMentorPrompts(stage).then((r) => setPrompts(r.prompts)).catch(() => setPrompts(FALLBACK_PROMPTS[stage]));
-  }, [stage]);
+    const fallback = (lang === 'hi' ? FALLBACK_PROMPTS_HI : FALLBACK_PROMPTS)[stage];
+    getMentorPrompts(stage, lang)
+      .then((r) => setPrompts(lang === 'hi' && r.prompts?.[0] && !/[\u0900-\u097F]/.test(r.prompts[0]) ? fallback : r.prompts))
+      .catch(() => setPrompts(fallback));
+  }, [stage, lang]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -64,16 +75,16 @@ export default function MentorChat({ compact = false }) {
             <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
               m.role === 'user' ? 'bg-indigo-600 text-white' : m.error ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-slate-100 text-slate-800'
             }`}>
-              {m.role === 'user' ? m.content : <RichText text={m.content} />}
+              {m.role === 'user' ? m.content : <RichText text={m.welcome ? t('mentor.welcome') : m.error ? t('mentor.error') : m.content} />}
               {m.sources?.length > 0 && (
-                <p className="mt-2 text-[11px] text-slate-500 font-semibold">Sources: {m.sources.join(', ')}</p>
+                <p className="mt-2 text-[11px] text-slate-500 font-semibold">{t('mentor.sources')}: {m.sources.join(', ')}</p>
               )}
             </div>
           </div>
         ))}
         {loading && (
           <div className="flex items-center gap-2 text-xs text-slate-400 font-semibold pl-11">
-            <Loader2 className="w-4 h-4 animate-spin" /> Thinking...
+            <Loader2 className="w-4 h-4 animate-spin" /> {t('mentor.thinking')}
           </div>
         )}
         <div ref={endRef} />
@@ -95,16 +106,16 @@ export default function MentorChat({ compact = false }) {
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           maxLength={2000}
-          placeholder="Ask about exams, colleges, paths..."
-          aria-label="Message the AI Mentor"
+          placeholder={t('mentor.placeholder')}
+          aria-label={t('mentor.aria')}
           className="flex-1 px-4 py-3 rounded-2xl border border-slate-200 focus:border-indigo-400 focus:outline-none text-sm"
         />
-        <button type="submit" disabled={loading || !draft.trim()} aria-label="Send"
+        <button type="submit" disabled={loading || !draft.trim()} aria-label="Send" title={t('mentor.send')}
           className="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center disabled:opacity-40">
           <Send className="w-4 h-4" />
         </button>
         {!compact && (
-          <button type="button" onClick={clear} aria-label="Clear chat" className="w-11 h-11 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center">
+          <button type="button" onClick={clear} aria-label={t('mentor.clear')} className="w-11 h-11 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center">
             <Trash2 className="w-4 h-4" />
           </button>
         )}

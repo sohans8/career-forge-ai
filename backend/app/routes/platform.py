@@ -15,6 +15,7 @@ from backend.app.services.rag_service import rag_service
 from backend.app.services.roadmap_service import roadmap_service
 
 Stage = Literal["after_10th", "after_12th", "after_diploma"]
+Lang = Literal["en", "hi"]
 
 roadmaps = APIRouter(prefix="/api/roadmaps", tags=["Roadmaps"])
 colleges = APIRouter(prefix="/api/colleges", tags=["Colleges"])
@@ -77,16 +78,19 @@ class MentorRequest(BaseModel):
     history: list[ChatTurn] = Field(default_factory=list, max_length=30)
     profile: MentorProfile = Field(default_factory=MentorProfile)
     node_id: str | None = Field(None, max_length=60)
+    lang: Lang = "en"
 
 
 @mentor.post("/chat")
 def mentor_chat(req: MentorRequest):
-    return mentor_service.chat(req.message, [t.model_dump() for t in req.history], req.profile.model_dump(), req.node_id)
+    return mentor_service.chat(req.message, [t.model_dump() for t in req.history], req.profile.model_dump(), req.node_id,
+                               lang=req.lang)
 
 
 @mentor.get("/prompts")
-def mentor_prompts(stage: Stage = "after_10th"):
-    return {"prompts": mentor_service.QUICK_PROMPTS[stage]}
+def mentor_prompts(stage: Stage = "after_10th", lang: Lang = "en"):
+    prompts = mentor_service.QUICK_PROMPTS_HI if lang == "hi" else mentor_service.QUICK_PROMPTS
+    return {"prompts": prompts[stage]}
 
 
 # --------------------------------------------------------------------- resume
@@ -130,6 +134,17 @@ def quiz():
 @guidance.post("/recommend")
 def recommend(req: GuidanceRequest):
     return guidance_service.recommend(req.stage, req.stream, req.interests, req.strengths, req.career_goal, req.name)
+
+
+class ExplainRequest(GuidanceRequest):
+    lang: Lang = "en"
+
+
+@guidance.post("/explain")
+def explain(req: ExplainRequest):
+    """A short personal explanation of the matched careers (AI when configured, otherwise a template)."""
+    rec = guidance_service.recommend(req.stage, req.stream, req.interests, req.strengths, req.career_goal, req.name)
+    return guidance_service.explain(rec, req.lang)
 
 
 # --------------------------------------------------------------------- system

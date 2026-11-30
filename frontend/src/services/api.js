@@ -41,11 +41,12 @@ const data = (p) => p.then((r) => r.data);
 
 export const getQuiz = () => data(api.get('/api/guidance/quiz'));
 export const getGuidance = (payload) => data(api.post('/api/guidance/recommend', payload));
+export const getExplanation = (payload) => data(api.post('/api/guidance/explain', payload, { timeout: 45000 }));
 export const getRoadmap = (stage, stream) =>
   data(api.get('/api/roadmaps', { params: { stage, ...(stream ? { stream } : {}) } }));
 export const searchColleges = (params) => data(api.get('/api/colleges', { params }));
 export const getStates = () => data(api.get('/api/colleges/states'));
-export const getMentorPrompts = (stage) => data(api.get('/api/mentor/prompts', { params: { stage } }));
+export const getMentorPrompts = (stage, lang = 'en') => data(api.get('/api/mentor/prompts', { params: { stage, ...(lang !== 'en' ? { lang } : {}) } }));
 export const sendMentorMessage = (payload) => data(api.post('/api/mentor/chat', payload));
 export const getResumeRoles = () => data(api.get('/api/resume/roles'));
 export const analyzeResume = (file, targetRole) => {

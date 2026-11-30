@@ -19,7 +19,7 @@ Explore every route, find AICTE colleges, ask questions and get your resume ATS-
 <br /><br />
 
 [![CI](https://github.com/sohans8/career-forge-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/sohans8/career-forge-ai/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-54_passing-22c55e)
+![Tests](https://img.shields.io/badge/tests-60_passing-22c55e)
 ![React](https://img.shields.io/badge/React_18-20232a?logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite_6-646CFF?logo=vite&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-0ea5e9?logo=tailwindcss&logoColor=white)
@@ -136,6 +136,13 @@ flowchart LR
 - Ranks **107 curated Indian careers**, from software developer and CA to fashion designer, electrician, IAS officer and pilot, using interests, strengths, goal and stream. Interest profiles come from the U.S. O*NET database.
 - Only careers the student's stream can actually lead to are shown.
 - Each career shows the match %, why it fits, the Indian route (exams and courses) and typical pay in INR.
+- **AI explanation:** a short paragraph that explains, in plain words, why the top careers suit the student. It uses the AI model when a key is set and a template otherwise.
+- **Compare careers:** pick 2 or 3 careers and see match, field, route, pay, skills and roadmap side by side.
+- **PDF career report:** one click builds a printable report (profile, careers, roadmap, skills, next actions) that the browser saves as a PDF.
+
+### 🌐 English and Hindi
+- A toggle in the header switches the whole interface between English and Hindi. The choice is saved in the browser.
+- The AI Mentor answers in the chosen language. Career names, courses and exam names stay in English, as on official portals.
 
 ### 🏫 College search
 - About **7,900 AICTE-listed institutions**: 3,585 diploma, 2,959 engineering and 3,465 management.
@@ -378,7 +385,7 @@ career-forge-ai/
 │   │   ├── validate_data.py        checks every dataset
 │   │   └── update_education_data.py  weekly education-notice watcher
 │   ├── ml/                         training, evaluation and robustness study
-│   └── tests/                      54 pytest tests
+│   └── tests/                      60 pytest tests
 ├── frontend/
 │   └── src/
 │       ├── pages/                  StudentDashboard, RoadmapPage, MentorPage, ResumePage
@@ -451,13 +458,14 @@ Try every endpoint in the browser at [/docs](https://career-copilot-api-lw76.onr
 | GET | `/api/status` | Dataset counts, search index size and AI status (never keys) |
 | GET | `/api/guidance/quiz` | Onboarding quiz: stages, streams, interests, strengths |
 | POST | `/api/guidance/recommend` | Dashboard: top careers, roadmap steps, skills to build, next actions |
+| POST | `/api/guidance/explain` | Plain-language explanation of the top careers (`lang`: `en` or `hi`) |
 | GET | `/api/roadmaps?stage=&stream=` | Roadmap graph for `after_10th`, `after_12th` or `after_diploma` |
 | GET | `/api/roadmaps/meta` | Version, last update and stage list |
 | GET | `/api/roadmaps/nodes/{id}` | One roadmap step |
 | GET | `/api/colleges` | College search: `state`, `type`, `branch`, `district`, `ownership`, `q`, `limit` (1–100), `offset` |
 | GET | `/api/colleges/states` | States with listed colleges |
-| POST | `/api/mentor/chat` | Ask the AI Mentor |
-| GET | `/api/mentor/prompts?stage=` | Suggested questions for a stage |
+| POST | `/api/mentor/chat` | Ask the AI Mentor (optional `lang`: `en` or `hi`) |
+| GET | `/api/mentor/prompts?stage=&lang=` | Suggested questions for a stage |
 | GET | `/api/resume/roles` | The 22 target roles |
 | POST | `/api/resume/analyze` | Upload a PDF/DOCX `file` with a `target_role` |
 | POST | `/api/v1/recommend` | Class 10 stream recommendation |
@@ -496,7 +504,7 @@ Returns `top_careers` (title, match %, why it fits, route, typical pay, skills, 
 ## 🧪 Testing and CI
 
 ```bash
-python -m pytest backend/tests -q        # 54 tests, no internet or keys needed
+python -m pytest backend/tests -q        # 60 tests, no internet or keys needed
 python -m backend.scripts.validate_data  # dataset checks
 cd frontend && npm run build             # production build
 ```
@@ -556,11 +564,11 @@ python -m backend.scripts.update_education_data --apply backend/data/staged_patc
 - College search covers AICTE-approved institutions only. Medical, pharmacy, law and many university colleges are approved by other bodies.
 - The Class 10 stream model was trained on synthetic profiles.
 - Progress is stored in the browser. There are no user accounts yet.
-- The content is in English only.
+- The interface is in English and Hindi. Career names, routes and exam names stay in English, and the Hindi text has not yet been reviewed by a native speaker.
 
 **Ideas for future work**
 - User accounts so progress syncs across devices.
-- Hindi and Marathi versions.
+- A Marathi version.
 - More states' admission rules and NIRF rankings in college search.
 - Real, anonymised student outcomes to retrain the stream model.
 
