@@ -2,7 +2,7 @@ import React from 'react';
 import { Menu, Sparkles, ChevronRight } from 'lucide-react';
 import { LanguageToggle, useLang } from '../i18n/LanguageContext';
 
-const VIEWS = ['dashboard', 'roadmap', 'mentor', 'resume', 'home', 'results', 'streams', 'careers'];
+const VIEWS = ['dashboard', 'roadmap', 'colleges', 'mentor', 'resume', 'home', 'results', 'streams', 'careers'];
 
 export default function Header({ studentName, activeView, toggleMobileMenu }) {
   const { t } = useLang();
