@@ -11,6 +11,7 @@ import StudentDashboard from './pages/StudentDashboard';
 import RoadmapPage from './pages/RoadmapPage';
 import MentorPage from './pages/MentorPage';
 import ResumePage from './pages/ResumePage';
+import CollegeFinderPage from './pages/CollegeFinderPage';
 import OnboardingWizard from './components/OnboardingWizard';
 import MentorWidget from './components/MentorWidget';
 import { useProfile } from './context/ProfileContext';
@@ -193,6 +194,7 @@ export default function App() {
       case 'results': return <ResultsView activeResult={activeResult} studentName={studentName} onEditAssessment={() => setActiveView('home')} />;
       case 'streams': return <StreamsView onSelectStream={() => setActiveView('home')} />;
       case 'careers': return <CareersView />;
+      case 'colleges': return <CollegeFinderPage />;
       default:        return <StudentDashboard go={setActiveView} openWizard={() => setWizardOpen(true)} />;
     }
   };
