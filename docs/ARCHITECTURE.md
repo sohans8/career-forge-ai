@@ -61,7 +61,7 @@ The platform uses five fetched datasets plus a curated career catalogue (`india_
 - **llm_service.** One `chat` / `chat_json` interface over the Gemini API and the OpenAI-compatible APIs of Groq and OpenAI. `chat_json` asks for a JSON object and parses the reply defensively. `LLM_PROVIDER=auto` picks the first provider with a key. If a call fails, the next configured provider is tried. If a provider says the model is retired (404, or 400/403 mentioning the model), the service lists the provider's current models, picks a general chat model (for example the newest non-lite Gemini Flash), remembers it and retries once. `/api/status` reports the last error with keys removed. When no key is set, `available` is false and callers use their offline path.
 - **mentor_service.** Builds the prompt from the student profile, the selected roadmap node (if any), the last 8 turns of history and the top 4 RAG chunks, then calls the LLM. If the provider fails, it returns the offline answer with a note. Without an LLM it composes an answer from the node details and the retrieved chunks, says that it is in offline mode, and lists sources. The response is always `{reply, sources, llm_used, provider}`.
 - **resume_service.** Extracts text from PDF (pypdf) or DOCX (python-docx), detects sections, matches role skills with word-boundary regexes and synonyms, and scores four parts: keywords, impact (action verbs and metrics in bullets), formatting and completeness. It returns per-section feedback, rule-based bullet rewrites and a learning checklist of missing skills with free resources and mini projects. With an LLM it replaces the rewrites and adds a summary, keeping the rule-based score.
-- **recommendation_service (v1).** The original Class 10 stream recommender: rule score (40% skills, 40% interests, 20% subjects) blended with a calibrated Logistic Regression over 240 binary features. The blend weights move toward the rules when input is sparse, and each result carries a confidence status. Training and evaluation code is in `backend/ml/`.
+- **recommendation_service (v1).** The original Class 10 stream recommender: rule score (40% skills, 40% interests, 20% subjects) blended with a calibrated Logistic Regression over 240 binary features. Domain-specific skills and interests have per-stream weights (`ITEM_SKILL_WEIGHTS`, `ITEM_INT_WEIGHTS`), and alias tables map everyday words to dataset names. The blend weights move toward the rules when input is sparse, when the top streams are close or when the model contradicts the rule engine; without the model file the rules are used alone. Each result carries a confidence status and an uncertainty score computed from the score gap, input completeness and fit. Training and evaluation code is in `backend/ml/`.
 
 ## Request flows
 
@@ -75,6 +75,8 @@ The platform uses five fetched datasets plus a curated career catalogue (`india_
 **Resume analysis.** `ResumePage` posts multipart `file` and `target_role` to `/api/resume/analyze`. The route rejects anything other than `.pdf` or `.docx` (400), files over `MAX_UPLOAD_MB` (413) and unreadable files or unknown roles (422). The score and checklist are stored in `ProfileContext` and shown on the dashboard.
 
 **Onboarding.** `OnboardingWizard` loads `/api/guidance/quiz` and falls back to `data/quizFallback.js` when the API is waking up. It then posts the answers to `/api/guidance/recommend` and stores the result in `ProfileContext`.
+
+**College Finder.** `CollegeFinderPage` calls `GET /api/colleges` with the chosen name, programme type, state, district, ownership and branch, and pages through the results. Timeouts while Render wakes up show a retry message.
 
 **Dashboard extras.** `StudentDashboard` posts the same answers plus `lang` to `/api/guidance/explain` and shows the paragraph in the "why these careers" card; if the call fails the card is hidden. Compare careers (`CompareModal`, rendered through a portal) and the PDF report (`utils/report.js`, printed from a hidden iframe so the browser's "Save as PDF" renders Devanagari) work entirely in the browser.
 
@@ -109,7 +111,7 @@ No change reaches `roadmaps_india.json` without a human approving it in a pull r
 
 ## Testing
 
-`python -m pytest backend/tests -q` runs 60 tests with FastAPI's `TestClient`. LLM calls are monkeypatched, so the tests need no network or keys. One test queries colleges for every roadmap node that has a `college_type`, the same way the drawer does, so a node pointing at an empty or wrong college category fails CI.
+`python -m pytest backend/tests -q` runs 69 tests with FastAPI's `TestClient`. LLM calls are monkeypatched, so the tests need no network or keys. One test queries colleges for every roadmap node that has a `college_type`, the same way the drawer does, so a node pointing at an empty or wrong college category fails CI.
 
 `.github/workflows/ci.yml` runs on every push and pull request. The backend job validates the datasets, runs the tests, starts uvicorn and calls `/api/v1/health`, `/api/roadmaps` and `/api/status`. The frontend job runs `npm ci` and `npm run build`. The same backend suite also runs inside the auto-sync workflow after each data refresh.
 

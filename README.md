@@ -19,7 +19,7 @@ Explore every route, find AICTE colleges, ask questions and get your resume ATS-
 <br /><br />
 
 [![CI](https://github.com/sohans8/career-forge-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/sohans8/career-forge-ai/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-60_passing-22c55e)
+![Tests](https://img.shields.io/badge/tests-69_passing-22c55e)
 ![React](https://img.shields.io/badge/React_18-20232a?logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite_6-646CFF?logo=vite&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-0ea5e9?logo=tailwindcss&logoColor=white)
@@ -99,8 +99,8 @@ flowchart LR
 
 1. **Start:** the student enters their name on the landing page.
 2. **Quiz:** five quick steps covering stage (after 10th, after 12th or after diploma), stream, interests (RIASEC types such as Hands-on or Investigative), strengths (such as Maths or Programming) and a career goal.
-3. **Dashboard:** shows the top matching careers with match %, the next three roadmap steps, skills to build and next actions.
-4. **Roadmap Explorer:** an interactive graph of every route for their stage. Clicking a step opens its details and matching colleges.
+3. **Dashboard:** shows the top matching careers with match % and an AI explanation, the next three roadmap steps, skills to build and next actions. The student can compare careers side by side and download a PDF report.
+4. **Roadmap Explorer:** an interactive graph of every route for their stage. Clicking a step opens its details and matching colleges. The **College Finder** page searches all listed colleges directly.
 5. **AI Mentor:** "Ask AI Mentor about this path" opens a chat already filled in with a question about that step.
 6. **Resume Studio:** upload a resume, pick a target role and get a score with improvements.
 7. **Progress:** explored steps, the checklist and the resume score are saved in the browser, so the student can come back later.
@@ -122,7 +122,8 @@ flowchart LR
 - Uses the student's stage, stream, goal and the roadmap step being discussed.
 - Answers are built from official policy notes (NEP 2020, diploma and DSE rules, entrance exams), and each answer lists its sources.
 - Suggested questions for each stage, for example "How does DSE admission work?".
-- Powered by Gemini, with Groq as an automatic backup and an offline answer if no AI is reachable.
+- Powered by Gemini and Groq. The live site has both keys set; Groq is the one answering at the moment.
+- If no AI provider is reachable, the mentor still answers from its built-in knowledge base (see [How the AI Mentor answers](#ai-mentor)).
 
 ### 📄 Resume Studio
 - Upload a **PDF or DOCX** (up to 5 MB). The file is analysed in memory and not stored.
@@ -144,12 +145,17 @@ flowchart LR
 - A toggle in the header switches the whole interface between English and Hindi. The choice is saved in the browser.
 - The AI Mentor answers in the chosen language. Career names, courses and exam names stay in English, as on official portals.
 
-### 🏫 College search
-- About **7,900 AICTE-listed institutions**: 3,585 diploma, 2,959 engineering and 3,465 management.
-- Filter by state, type, branch, district, ownership and name.
+### 🏫 College Finder
+- A dedicated **College Finder** page in the sidebar, in English and Hindi.
+- Searches about **7,900 AICTE-listed institutions**: 3,585 diploma, 2,959 engineering and 3,465 management.
+- Filter by college name, programme type, state, district, ownership and branch, with paging.
+- Each result shows ownership, university, programmes, branches and intake, and flags women-only and minority institutions.
+- Clear messages and a retry button when the free server is waking up.
+- The same search also powers the college list inside each roadmap step.
 
 ### 📊 Class 10 stream recommender
 - The original assessment: pick favourite subjects, skills and interests, and get the best of 12 Class 11 streams with a confidence level and follow-up questions.
+- Understands everyday words such as "maths", "accounts", "coding" or "banking", and gives finance and commerce interests the right weight, so a finance-minded student is pointed to Commerce with Maths rather than Science.
 - Also includes a stream catalogue and a career explorer.
 
 ### 🔄 Self-updating education data
@@ -293,6 +299,14 @@ flowchart LR
 - **Retrieval:** policy notes and PDFs in `backend/data/rag_policies/` are split into overlapping chunks and indexed with scikit-learn TF-IDF. The index rebuilds automatically when files change.
 - **Prompt:** the system prompt contains the student's stage, stream and goal, the selected roadmap step and the retrieved passages, and tells the model to point to official portals.
 - **Reliability:** if a provider fails, the next one is tried. If a provider has retired a model, the app asks the provider for its current models, switches to a suitable one and remembers it. If no AI is reachable, the student still gets an answer built from the roadmap step and the notes.
+- **Language:** the mentor answers in English or Hindi, following the toggle in the header.
+
+**When does it use AI, and when the knowledge base?**
+
+- The knowledge base is used for **every** question. With a working key, the retrieved passages are sent to the AI, which writes the answer. Without one, the app writes the answer itself from the same passages, says it is in offline mode and lists its sources.
+- There is **no fixed number of questions** before a switch. The app moves to the next option only when a call fails: Gemini first, then Groq, then the offline answer. A call fails when a key is wrong, the provider's daily free limit is used up, the provider is down or the model was retired.
+- **Free-tier limits** are set by Google and Groq, not by this app, and they change. At the time of writing, Groq's free Llama 70B model allows about 30 requests a minute and about 100,000 tokens a day. Each mentor question uses roughly 2,000–3,000 tokens, which works out to very roughly 30–50 AI answers a day. Gemini's free Flash models allow about 10 requests a minute and a few hundred a day. Each dashboard visit also uses one request for the AI explanation. Limits reset daily; until then students get knowledge-base answers. Current values: [Gemini](https://ai.google.dev/gemini-api/docs/rate-limits), [Groq](https://console.groq.com/docs/rate-limits).
+- **Checking it:** `GET /api/status` shows which provider is active and the last AI error (with keys removed). Each mentor answer includes `llm_used` and `provider`.
 
 ### Resume ATS score
 
@@ -309,8 +323,9 @@ The score is rule-based and explainable, so it gives the same result every time.
 
 - **Rule engine:** scores each of 12 streams with 40% skills, 40% interests and 20% subjects.
 - **ML model:** a calibrated Logistic Regression on 240 binary features (105 subjects, 76 skills, 59 interests), trained on 600 synthetic student profiles.
-- **Hybrid:** combines both. Sparse inputs lean on the rules (85% rules, 15% model); complete inputs use 50/50.
-- **Confidence:** each result is labelled high confidence, moderate confidence, conflicting evidence or needs more information. Unclear cases come with follow-up questions.
+- **Domain weights:** specific skills and interests (for example Financial Analysis, Banking or Biotechnology) carry their own weight for each stream instead of a broad category weight, and common short forms are mapped to the right subject, skill or interest.
+- **Hybrid:** combines both. Sparse inputs lean on the rules (85% rules, 15% model). Complete inputs use 50/50, or 70/30 when the top streams are close. If the model's favourite clearly disagrees with the student's subjects and interests, the rules get 80%. Without the model file, the rules alone are used.
+- **Confidence:** each result is labelled high confidence, moderate confidence, conflicting evidence or needs more information. The uncertainty score combines the gap between the top streams, how much the student filled in and how well the top stream fits, so the label and the score agree. Unclear cases come with follow-up questions, for example "finance, banking and economics, or engineering and technology?".
 - **Held-out test (120 profiles):** rule engine 91.67% top-1; model and hybrid 100% top-1. The data is synthetic, so real-world accuracy will be lower. Details are in [backend/ml/README.md](backend/ml/README.md).
 
 ---
@@ -385,12 +400,14 @@ career-forge-ai/
 │   │   ├── validate_data.py        checks every dataset
 │   │   └── update_education_data.py  weekly education-notice watcher
 │   ├── ml/                         training, evaluation and robustness study
-│   └── tests/                      60 pytest tests
+│   └── tests/                      69 pytest tests
 ├── frontend/
 │   └── src/
-│       ├── pages/                  StudentDashboard, RoadmapPage, MentorPage, ResumePage
-│       ├── components/             OnboardingWizard, MentorChat, MentorWidget, Sidebar, Header
+│       ├── pages/                  StudentDashboard, RoadmapPage, CollegeFinderPage, MentorPage, ResumePage
+│       ├── components/             OnboardingWizard, CompareModal, MentorChat, MentorWidget, Sidebar, Header
 │       ├── context/                ProfileContext, MentorContext
+│       ├── i18n/                   English and Hindi text, language toggle
+│       ├── utils/report.js         printable PDF career report
 │       ├── views/                  Class 10 assessment, results, streams, careers
 │       ├── data/                   quiz fallback and option lists
 │       └── services/api.js         API client
@@ -423,28 +440,33 @@ npm install
 npm run dev
 ```
 
-All data is already in the repo, so nothing else needs downloading. In development the frontend calls the local backend (set in `frontend/.env.development`). To use AI locally, copy `.env.example` to `backend/.env` and add a key.
+All data is already in the repo, so nothing else needs downloading.
+
+- **Which backend the frontend uses:** without a setting, the frontend calls the live Render API. To use your local backend, create `frontend/.env.local` with `VITE_API_BASE_URL=http://127.0.0.1:8000` (see `frontend/.env.example`). Real `.env` files are ignored by git.
+- **AI locally:** copy `.env.example` to `backend/.env` and add a key. Without a key the mentor works in offline mode from the knowledge base.
 
 ---
 
 ## ⚙️ Configuration
 
-Set these on the host (for example Render → Environment) or in `backend/.env` for local use. Keys are never stored in the repo.
+Set these on the host (for example Render → Environment) or in `backend/.env` for local use.
 
-| Name | Default | What it does |
-|---|---|---|
-| `GEMINI_API_KEY` | not set | Google Gemini key ([get one](https://aistudio.google.com/apikey), free tier) |
-| `GROQ_API_KEY` | not set | Groq key ([get one](https://console.groq.com/keys), free tier) |
-| `OPENAI_API_KEY` | not set | OpenAI key ([get one](https://platform.openai.com/api-keys), paid) |
-| `LLM_PROVIDER` | `auto` | `auto` uses the first key it finds. Set `gemini`, `groq` or `openai` to choose one |
-| `GEMINI_MODEL` | `gemini-2.0-flash` | Starting Gemini model. If the provider retires it, the app switches to a current one automatically |
-| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Starting Groq model, switched the same way |
-| `OPENAI_MODEL` | `gpt-4o-mini` | Starting OpenAI model |
-| `LLM_TIMEOUT_SECONDS` | `45` | How long to wait for the AI |
-| `CORS_ORIGINS` | `*` | Websites allowed to call the API |
-| `MAX_UPLOAD_MB` | `5` | Largest resume upload |
-| `DATA_DIR` | `backend/data` | Alternative data folder |
-| `VITE_API_BASE_URL` | Render API address | Frontend: which API to call |
+> **Where are the keys?** For security, API keys are never stored in this repository, so the code itself has none ("Default" below means the value in the code). The live backend's Gemini and Groq keys are saved privately in Render → Environment, and that is where they are changed.
+
+| Name | Default in code | Live site (Render) | What it does |
+|---|---|---|---|
+| `GEMINI_API_KEY` | empty | set | Google Gemini key ([get one](https://aistudio.google.com/apikey), free tier) |
+| `GROQ_API_KEY` | empty | set | Groq key ([get one](https://console.groq.com/keys), free tier) |
+| `OPENAI_API_KEY` | empty | not used | OpenAI key ([get one](https://platform.openai.com/api-keys), paid) |
+| `LLM_PROVIDER` | `auto` | default | `auto` uses the first key it finds. Set `gemini`, `groq` or `openai` to choose one |
+| `GEMINI_MODEL` | `gemini-2.0-flash` | default | Starting Gemini model. If the provider retires it, the app switches to a current one automatically |
+| `GROQ_MODEL` | `llama-3.3-70b-versatile` | default | Starting Groq model, switched the same way |
+| `OPENAI_MODEL` | `gpt-4o-mini` | not used | Starting OpenAI model |
+| `LLM_TIMEOUT_SECONDS` | `45` | default | How long to wait for the AI |
+| `CORS_ORIGINS` | `*` | default | Websites allowed to call the API |
+| `MAX_UPLOAD_MB` | `5` | default | Largest resume upload |
+| `DATA_DIR` | `backend/data` | default | Alternative data folder |
+| `VITE_API_BASE_URL` | Render API address | default | Frontend: which API to call |
 
 ---
 
@@ -504,7 +526,7 @@ Returns `top_careers` (title, match %, why it fits, route, typical pay, skills, 
 ## 🧪 Testing and CI
 
 ```bash
-python -m pytest backend/tests -q        # 60 tests, no internet or keys needed
+python -m pytest backend/tests -q        # 69 tests, no internet or keys needed
 python -m backend.scripts.validate_data  # dataset checks
 cd frontend && npm run build             # production build
 ```
@@ -514,6 +536,7 @@ cd frontend && npm run build             # production build
 | `test_roadmaps_colleges.py` | Every stage returns a valid graph, stream filters, required fields, invalid input, college search and paging, every step with a college list matches real colleges |
 | `test_guidance_mentor.py` | Quiz, career matching (every stage / stream / interest combination: only stream-eligible careers, valid steps and roles, scores 0–100%, goal career first, weak matches dropped), the mentor with and without AI, provider fallback, retired-model switching, citation clean-up, status and health |
 | `test_resume.py` | PDF and DOCX reading, skill matching, bullet rewrites, upload limits and wrong file types |
+| `test_stream_recommendation.py` | Class 10 stream recommender: finance, engineering, medical, commerce, mixed and sparse profiles, the careers shown under each stream, results without the ML model, and consistent confidence labels |
 | `test_data_pipeline.py` | Dataset validation and the watcher's safety rules: allowed domains, field filtering and approval before apply |
 
 **GitHub Actions (`ci.yml`)** runs on every push and pull request. It installs the backend, validates the data, runs all tests, starts the server and calls the main endpoints, then builds the frontend. The badge at the top shows the latest result.
