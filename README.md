@@ -171,6 +171,10 @@ flowchart LR
 
 <table>
   <tr>
+    <td width="50%" align="center"><b>Student dashboard</b><br /><br /><img src="docs/screenshots/dashboard.png" alt="Student dashboard" /></td>
+    <td width="50%" align="center"><b>College Finder</b><br /><br /><img src="docs/screenshots/college_finder.png" alt="College Finder" /></td>
+  </tr>
+  <tr>
     <td width="50%" align="center"><b>Roadmap Explorer</b><br /><br /><img src="docs/screenshots/roadmap.png" alt="Roadmap Explorer" /></td>
     <td width="50%" align="center"><b>AI Mentor on a roadmap step</b><br /><br /><img src="docs/screenshots/mentor.png" alt="AI Mentor" /></td>
   </tr>
